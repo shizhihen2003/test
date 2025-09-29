@@ -1,0 +1,95 @@
+wx-button {
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+    background: none;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    display: block;
+    font-family: inherit;
+    margin: 0;
+    outline: none;
+    padding: 0;
+    -webkit-user-select: none;
+    user-select: none
+}
+
+wx-button::after {
+    display: none
+}
+
+page {
+    background: #000;
+    display: block
+}
+
+.calculator {
+    bottom: 40rpx;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    position: fixed;
+    width: 750rpx
+}
+
+.calculator,.calculator-display {
+    display: -webkit-flex;
+    display: flex
+}
+
+.calculator-display {
+    padding: 15rpx;
+    width: 95%
+}
+
+.content {
+    color: #fff;
+    font-size: 100rpx;
+    margin: 15rpx;
+    text-align: right;
+    width: 95%
+}
+
+.calculator .digit-keys,.calculator .function-keys,.calculator-keypad {
+    display: -webkit-flex;
+    display: flex
+}
+
+.calculator .digit-keys {
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    -webkit-flex-wrap: wrap-reverse;
+    flex-wrap: wrap-reverse
+}
+
+.hover-shadow {
+    box-shadow: inset 0rpx 0rpx 350rpx 0rpx #f2f2f2
+}
+
+.calculator-key {
+    background: #333;
+    border: 1px solid #333;
+    border-radius: 50%;
+    color: #fff;
+    display: block;
+    font-size: 60rpx;
+    height: 140rpx;
+    line-height: 140rpx;
+    margin-left: 42rpx;
+    margin-top: 30rpx;
+    text-align: center;
+    width: 140rpx
+}
+
+.calculator .function-keys .calculator-key {
+    background: #adadad;
+    color: #000
+}
+
+.calculator .digit-keys .key-0 {
+    border-radius: 150rpx;
+    width: 320rpx
+}
+
+.calculator .operate-keys .calculator-key {
+    background: #ff8c66;
+    margin-right: 30rpx
+}

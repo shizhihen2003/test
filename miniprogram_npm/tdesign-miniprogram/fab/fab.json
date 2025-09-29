@@ -1,0 +1,12 @@
+{
+  "component": true,
+  "styleIsolation": "apply-shared",
+  "usingComponents": {
+    "t-button": "miniprogram_npm/tdesign-miniprogram/button/button",
+    "t-draggable": "miniprogram_npm/tdesign-miniprogram/fab/draggable/draggable",
+    "ad": "miniprogram_npm/tdesign-miniprogram/fab/components/ad/ad",
+    "no-data": "miniprogram_npm/tdesign-miniprogram/fab/components/no-data/no-data",
+    "subscribe": "miniprogram_npm/tdesign-miniprogram/fab/components/subscribe/subscribe",
+    "watermark": "miniprogram_npm/tdesign-miniprogram/fab/components/watermark/watermark"
+  }
+}

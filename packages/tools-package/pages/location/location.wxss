@@ -1,0 +1,43 @@
+.map {
+    overflow: hidden;
+    width: calc(100vw - var(--margin)*2)
+}
+
+.item,.map {
+    border-radius: var(--radius);
+    margin: var(--margin)
+}
+
+.item {
+    background: #fff;
+    padding: 25rpx;
+    position: relative
+}
+
+.item-copy {
+    bottom: var(--margin);
+    color: gray;
+    font-size: 24rpx;
+    position: absolute;
+    right: var(--margin)
+}
+
+.item-title {
+    font-size: 32rpx;
+    margin-bottom: 15rpx
+}
+
+.item-value {
+    color: gray;
+    font-size: 28rpx
+}
+
+.button-box {
+    --td-button-large-icon-font-size: 34rpx;
+    display: -webkit-flex;
+    display: flex;
+    gap: var(--margin);
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin: var(--margin)
+}

@@ -1,0 +1,68 @@
+.title {
+    font-size: 34rpx;
+    font-weight: 600
+}
+
+.info,.title {
+    margin: 40rpx 0;
+    text-align: center
+}
+
+.info {
+    color: gray;
+    font-size: 28rpx
+}
+
+.vedio-ad {
+    border-radius: 25rpx;
+    margin: 30rpx;
+    overflow: hidden
+}
+
+.button-box {
+    display: -webkit-flex;
+    display: flex;
+    gap: 15rpx;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin: 30rpx auto;
+    width: 690rpx
+}
+
+.button {
+    background: #0052d9;
+    border: none;
+    border-radius: 15rpx;
+    color: #fff;
+    display: block;
+    width: 100%
+}
+
+.desc {
+    background: #fff;
+    border-radius: 25rpx;
+    color: gray;
+    font-size: 24rpx;
+    line-height: 32rpx;
+    margin: 30rpx;
+    padding: 25rpx
+}
+
+.center {
+    color: #000;
+    font-weight: 600;
+    margin-bottom: 10rpx;
+    text-align: center
+}
+
+.desc-text {
+    margin: 14rpx 0
+}
+
+.green {
+    color: #07c160
+}
+
+.gray {
+    color: gray
+}

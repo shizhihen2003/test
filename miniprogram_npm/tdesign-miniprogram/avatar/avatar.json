@@ -1,0 +1,13 @@
+{
+  "component": true,
+  "styleIsolation": "shared",
+  "usingComponents": {
+    "t-icon": "miniprogram_npm/tdesign-miniprogram/icon/icon",
+    "t-badge": "miniprogram_npm/tdesign-miniprogram/badge/badge",
+    "t-image": "miniprogram_npm/tdesign-miniprogram/image/image",
+    "ad": "miniprogram_npm/tdesign-miniprogram/avatar/components/ad/ad",
+    "no-data": "miniprogram_npm/tdesign-miniprogram/avatar/components/no-data/no-data",
+    "subscribe": "miniprogram_npm/tdesign-miniprogram/avatar/components/subscribe/subscribe",
+    "watermark": "miniprogram_npm/tdesign-miniprogram/avatar/components/watermark/watermark"
+  }
+}

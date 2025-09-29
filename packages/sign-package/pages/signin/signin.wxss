@@ -1,0 +1,159 @@
+.container {
+    background: #fff;
+    border-radius: var(--radius);
+    margin: 20rpx var(--margin);
+    padding: var(--margin)
+}
+
+.title {
+    font-size: 32rpx;
+    font-weight: 600;
+    text-align: center
+}
+
+.item {
+    display: -webkit-flex;
+    display: flex;
+    font-size: 26rpx;
+    line-height: 40rpx;
+    margin: 10rpx 0
+}
+
+.item-label {
+    display: inline-block;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+    font-weight: 500;
+    text-align: justify;
+    text-align-last: justify;
+    width: 4em
+}
+
+.item-value {
+    color: gray;
+    margin-left: 20rpx
+}
+
+.scroll-view {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    margin-top: 20rpx;
+    overflow-x: auto;
+    white-space: nowrap;
+    width: 100%
+}
+
+.account-item {
+    border-radius: calc(.5 * var(--radius));
+    display: inline-block;
+    height: 140rpx;
+    min-width: 120rpx;
+    position: relative
+}
+
+.account-item,.common-item {
+    background: #eee;
+    margin: 0 10rpx
+}
+
+.common-item {
+    border-radius: 16rpx;
+    font-size: 28rpx;
+    height: 34rpx;
+    line-height: 34rpx;
+    padding: 6rpx 20rpx
+}
+
+.active,.common-item:active {
+    background: #c7dbff
+}
+
+.account-avatar {
+    border-radius: 10rpx;
+    height: 80rpx;
+    left: 20rpx;
+    position: absolute;
+    top: 15rpx;
+    width: 80rpx
+}
+
+.account-name {
+    bottom: 10rpx;
+    font-size: 24rpx;
+    overflow: hidden;
+    position: absolute;
+    text-align: center;
+    width: 100%
+}
+
+.input-box {
+    --td-input-vertical-padding: 20rpx;
+    --td-input-border-left-space: 20rpx;
+    --td-input-placeholder-text-font-size: 26rpx;
+    background: #fff;
+    margin: -10rpx -10rpx 15rpx;
+    padding-right: 30rpx;
+    width: 640rpx
+}
+
+.button-box {
+    display: -webkit-flex;
+    display: flex;
+    gap: 15rpx;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    width: 640rpx
+}
+
+.image-box {
+    -webkit-align-items: left;
+    align-items: left;
+    background: none;
+    background: #fff;
+    margin-bottom: 15rpx
+}
+
+.sign-desc {
+    color: gray;
+    font-size: 24rpx;
+    margin: 0 10rpx 20rpx
+}
+
+.click-color {
+    color: var(--color)
+}
+
+.click-color:active {
+    background: #e6e6e6;
+    border-radius: 99rpx;
+    left: -15rpx;
+    padding: 0 15rpx;
+    position: relative
+}
+
+.loading {
+    color: gray;
+    font-size: 34rpx;
+    font-weight: 600;
+    margin: 350rpx auto;
+    text-align: center
+}
+
+.gesture-box {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center;
+    margin-bottom: -20rpx
+}
+
+.gesture {
+    height: 200rpx;
+    width: 300rpx
+}
+
+.brand {
+    color: var(--td-brand-color-6)
+}

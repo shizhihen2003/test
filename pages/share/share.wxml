@@ -1,0 +1,22 @@
+<view style="height:160rpx"></view>
+<view class="title">{{title}}</view>
+<view class="info">如果您对小程序感到满意，可以分享给您的好友~</view>
+<ad aid="{{adId}}" margin="30rpx"></ad>
+<view class="button-box" wx:if="{{isLoad}}">
+    <t-button block icon="share" openType="share" size="large" theme="primary">分享</t-button>
+    <t-button block bind:tap="back" size="large" theme="primary" variant="outline" wx:if="{{!path&&!appid}}">返回首页</t-button>
+    <t-button block bind:tap="to" icon="undertake-hold-up" size="large" theme="primary" wx:if="{{appid}}">前往小程序</t-button>
+    <t-button block bind:tap="to" icon="undertake-hold-up" size="large" theme="primary" wx:if="{{path&&!appid}}">进入页面</t-button>
+</view>
+<view class="button-box" wx:else>
+    <t-button block disabled="true" loading="true" size="large" theme="primary">正在加载</t-button>
+</view>
+<view class="desc">
+    <view class="center">名言分享</view>
+    <view class="desc-text">即使慢，驰而不息，纵令落后，纵令失败，但一定可以达到他所向往的目标。——鲁迅</view>
+    <view class="desc-text">懒惰行动得如此缓慢，贫穷很快就能超过它。——富兰克林</view>
+    <view class="desc-text">Sucess is a lousy teacher.It seduces smart people into thinking they can't lose. ——比尔盖茨</view>
+    <view class="desc-text">Programming is like sex. One mistake and you have to support it for the rest of your life. ——Michael Sinz</view>
+    <view class="desc-text">All problems in computer science can be solved by another level of indirection. ——David Wheeler</view>
+    <view class="desc-text">There are two hard things in computer science: cache invalidation, naming things, and off-by-one errors. ——Leon Bambrick</view>
+</view>

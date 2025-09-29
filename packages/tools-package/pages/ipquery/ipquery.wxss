@@ -1,0 +1,49 @@
+page {
+    --td-search-bg-color: #fff
+}
+
+.info {
+    color: gray;
+    font-size: 26rpx;
+    margin: 30rpx;
+    text-align: center
+}
+
+.container,.search {
+    margin: var(--margin)
+}
+
+.container {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: var(--margin)
+}
+
+.title {
+    font-size: 34rpx;
+    font-weight: 600;
+    margin-bottom: 30rpx;
+    text-align: center
+}
+
+.item {
+    display: -webkit-flex;
+    display: flex;
+    font-size: 26rpx;
+    margin: 15rpx 0
+}
+
+.item-label {
+    display: inline-block;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+    font-weight: 500;
+    text-align: justify;
+    text-align-last: justify;
+    width: 3.5em
+}
+
+.item-value {
+    color: gray;
+    margin-left: 20rpx
+}

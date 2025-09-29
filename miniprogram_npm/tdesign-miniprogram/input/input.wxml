@@ -1,0 +1,35 @@
+<import src="../common/template/icon.wxml"></import>
+<view ariaDescribedby class="{{_.cls( classPrefix,[ ['border',!borderless] ] )}} {{classPrefix}}--layout-{{layout}} class {{prefix}}-class" style="{{_._style( [style,customStyle] )}}">
+    <view class="{{classPrefix}}__wrap--prefix">
+        <view class="{{classPrefix}}__icon--prefix">
+            <slot name="prefix-icon"></slot>
+            <template is="icon" data="{{tClass:prefix+'-class-prefix-icon',ariaHidden:true,..._prefixIcon}}" wx:if="{{_prefixIcon}}"></template>
+        </view>
+        <view ariaHidden class="{{classPrefix}}__label {{prefix}}-class-label">
+            <slot name="label"></slot>
+            <block wx:if="{{label}}">{{label}}</block>
+        </view>
+    </view>
+    <view class="{{classPrefix}}__wrap">
+        <view class="{{classPrefix}}__content {{classPrefix}}--{{status}}">
+            <input adjustPosition="{{adjustPosition}}" alwaysEmbed="{{alwaysEmbed}}" ariaLabel="{{label}}" ariaRole="textbox" ariaRoledescription="{{label}}" autoFocus="{{autoFocus}}" bindblur="onBlur" bindconfirm="onConfirm" bindfocus="onFocus" bindinput="onInput" bindkeyboardheightchange="onKeyboardHeightChange" bindnicknamereview="onNickNameReview" class="{{_this.getInputClass(classPrefix,suffix,align,disabled)}} {{prefix}}-class-input" confirmHold="{{confirmHold}}" confirmType="{{confirmType}}" cursor="{{cursor}}" cursorColor="{{cursorColor}}" cursorSpacing="{{cursorSpacing}}" disabled="{{disabled||readonly}}" focus="{{focus}}" holdKeyboard="{{holdKeyboard}}" maxlength="{{allowInputOverMax?-1:maxlength}}" password="{{type==='password'}}" placeholder="{{placeholder}}" placeholderClass="{{_.cls( classPrefix+'__placeholder',[ ['disabled',disabled] ] )}} {{placeholderClass}}" placeholderStyle="{{placeholderStyle}}" safePasswordCertPath="{{safePasswordCertPath}}" safePasswordCustomHash="{{safePasswordCustomHash}}" safePasswordLength="{{safePasswordLength}}" safePasswordNonce="{{safePasswordNonce}}" safePasswordSalt="{{safePasswordSalt}}" safePasswordTimeStamp="{{safePasswordTimeStamp}}" selectionEnd="{{selectionEnd}}" selectionStart="{{selectionStart}}" type="{{type==='password'?'text':type}}" value="{{value}}"></input>
+            <view bind:tap="clearInput" class="{{classPrefix}}__wrap--clearable-icon" wx:if="{{_clearIcon&&value.length>0&&showClearIcon}}">
+                <template is="icon" data="{{tClass:prefix+'-class-clearable',ariaRole:'button',ariaLabel:'清除',..._clearIcon}}"></template>
+            </view>
+            <view bind:tap="onSuffixClick" class="{{classPrefix}}__wrap--suffix {{prefix}}-class-suffix">
+                <text wx:if="{{suffix}}">{{suffix}}</text>
+                <slot name="suffix"></slot>
+            </view>
+            <view bind:tap="onSuffixIconClick" class="{{classPrefix}}__wrap--suffix-icon">
+                <slot name="suffix-icon"></slot>
+                <template is="icon" data="{{tClass:prefix+'-class-suffix-icon',ariaRole:'button',..._suffixIcon}}" wx:if="{{_suffixIcon}}"></template>
+            </view>
+        </view>
+        <view class="{{classPrefix}}__tips {{classPrefix}}--{{align}} {{prefix}}-class-tips" wx:if="{{tips&&tips.length>0}}">{{tips}}</view>
+        <slot name="tips"></slot>
+    </view>
+    <slot name="extra"></slot>
+</view>
+
+<wxs module="_" src="../common/utils.wxs"/>
+<wxs module="_this" src="input.wxs"/>

@@ -1,0 +1,23 @@
+<watermark text="{{watermark}}"></watermark>
+<view class="swiper">
+    <t-swiper bind:click="click" duration="1000" height="300rpx" interval="3000" list="{{swiperList}}" navigation="{{({type:'dots-bar'})}}"></t-swiper>
+</view>
+<view class="grid">
+    <t-grid column="4">
+        <t-grid-item bindtap="navigate" data-url="../course/course" description="我超爱学习" image="{{path}}/static/svg/home-icon/sign.svg" text="课程学习"></t-grid-item>
+        <t-grid-item bindtap="navigate" data-url="../signin/signin" description="支持批量" image="{{path}}/static/svg/home-icon/scan.svg" text="扫码学习"></t-grid-item>
+        <t-grid-item bindtap="navigate" data-url="../vip/vip" description="升级权益" image="{{path}}/static/svg/home-icon/vip.svg" text="会员中心"></t-grid-item>
+        <t-grid-item bindtap="navigate" data-url="../login/login" description="支持多用户" image="{{path}}/static/svg/home-icon/users.svg" text="账号管理"></t-grid-item>
+        <t-grid-item bindtap="navigate" data-url="../im/im" description="基于IM协议" image="{{path}}/static/svg/home-icon/group.svg" text="实时学习"></t-grid-item>
+        <t-grid-item bindtap="navigate" data-url="../help/help" description="教程与客服" image="{{path}}/static/svg/home-icon/help.svg" text="使用帮助"></t-grid-item>
+        <t-grid-item bindtap="navigate" data-url="../setting/setting" description="进阶用户" image="{{path}}/static/svg/home-icon/setting.svg" text="系统设置"></t-grid-item>
+    </t-grid>
+</view>
+<view class="official">
+    <image class="official-image" mode="aspectFit" showMenuByLongpress="true" src="{{official}}"></image>
+</view>
+<t-dialog bind:confirm="confirm" confirmBtn="{{({content:'知道了，不再提醒',variant:'base'})}}" content="{{dialog.content||''}}" title="{{dialog.title||''}}" visible="{{dialog.content}}">
+    <image class="dialog-image" mode="aspectFill" slot="top" src="{{dialog.image}}" wx:if="{{dialog.image}}"></image>
+</t-dialog>
+<ad aid="{{adId}}" margin="30rpx"></ad>
+<view style="height:200rpx"></view>

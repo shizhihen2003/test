@@ -1,0 +1,34 @@
+<watermark text="{{watermark}}"></watermark>
+<view>
+    <image class="logo" mode="aspectFill" src="../../static/logo.png"></image>
+    <view class="info">
+        <view>看激励广告获取会员</view>
+        <view>凌晨 0:00-5:59 会员功能禁用</view>
+        <view>🎉 23点前获取会员，当日 22:59 过期</view>
+        <view>🎉 23点后获取会员，次日 22:59 过期</view>
+    </view>
+    <t-collapse expandIcon expandMutex theme="card" wx:if="{{accounts.length}}">
+        <t-collapse-panel header="VIP有效期：{{expire}}">
+            <view class="box">
+                <view class="account-list">
+                    <view catch:tap="changeAccount" class="account-item" data-index="{{index}}" wx:if="{{index<2||vip}}" wx:for="{{accounts}}" wx:key="index">
+                        <image class="account-item-avatar" mode="aspectFill" src="https://photo.chaoxing.com/p/{{item.puid}}_80?t=520"></image>
+                        <view class="account-item-info">
+                            <view class="account-item-nickname">{{item.name}} {{item.username}}</view>
+                            <view class="account-item-expire">VIP有效期：{{item.expire}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </t-collapse-panel>
+    </t-collapse>
+</view>
+<view class="button-box">
+    <t-button bind:tap="toAd" size="large" tClass="button" theme="primary" variant="outline" wx:if="{{vip&&hasAccount}}">稀罕作者</t-button>
+    <t-button bind:tap="toAd" disabled="{{vip}}" size="large" tClass="button" theme="primary">{{vip?'您已是会员':'看激励广告'}}</t-button>
+</view>
+<view bind:tap="showDialog" class="what">会员特权有哪些？</view>
+<t-dialog bind:cancel="closeDialog" bind:confirm="vipDoc" cancelBtn="取消" confirmBtn="{{({content:'前往',variant:'base'})}}" content="前往会员功能介绍页面！" title="了解会员特权" visible="{{dialog}}" wx:if="{{isApp}}"></t-dialog>
+<t-dialog bind:cancel="closeDialog" bind:confirm="vipDoc" cancelBtn="取消" confirmBtn="{{({content:'复制链接',variant:'base'})}}" content="在浏览器打开链接，查看会员特权！" title="了解会员特权" visible="{{dialog}}" wx:if="{{!isApp}}"></t-dialog>
+<ad aid="{{adId}}" margin="30rpx"></ad>
+<view style="height:150rpx"></view>

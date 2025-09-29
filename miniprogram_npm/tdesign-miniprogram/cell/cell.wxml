@@ -1,0 +1,33 @@
+<import src="../common/template/icon.wxml"></import>
+<view ariaLabel="{{ariaLabel}}" ariaRole="{{ariaRole||(arrow?'button':'')}}" bind:tap="onClick" class="class {{prefix}}-class {{_.cls( classPrefix,[ ['bordered',bordered&&!isLastChild] ] )}}" hoverClass="{{hover?classPrefix+'--hover':''}}" hoverStayTime="70" style="{{_._style( [style,customStyle] )}}">
+    <view class="{{classPrefix}}__left {{prefix}}-class-left">
+        <template is="icon" data="{{tClass:classPrefix+'__left-icon '+prefix+'-class-left-icon',..._leftIcon}}" wx:if="{{_leftIcon}}"></template>
+        <slot name="left-icon"></slot>
+        <t-image shape="round" src="{{image}}" tClass="{{classPrefix}}__left-image {{prefix}}-class-image" wx:if="{{image}}"></t-image>
+        <slot name="image"></slot>
+    </view>
+    <view class="{{classPrefix}}__title {{prefix}}-class-center">
+        <view class="{{classPrefix}}__title-text {{prefix}}-class-title">
+            <block wx:if="{{title}}">{{title}}</block>
+            <slot name="title"></slot>
+            <text decode class="{{classPrefix}}--required" wx:if="{{required}}">&nbsp;*</text>
+        </view>
+        <view class="{{classPrefix}}__description {{prefix}}-class-description">
+            <view class="{{classPrefix}}__description-text" wx:if="{{description}}">{{description}}</view>
+            <slot name="description"></slot>
+        </view>
+    </view>
+    <view class="{{classPrefix}}__note {{prefix}}-class-note">
+        <text wx:if="{{note}}">{{note}}</text>
+        <slot name="note"></slot>
+    </view>
+    <view class="{{_.cls( classPrefix+'__right',[align] )}} {{prefix}}-class-right">
+        <template is="icon" data="{{tClass:classPrefix+'__right-icon '+prefix+'-class-right-icon',..._arrow}}" wx:if="{{_arrow}}"></template>
+        <block wx:else>
+            <template is="icon" data="{{tClass:classPrefix+'__right-icon '+prefix+'-class-right-icon',..._rightIcon}}" wx:if="{{_rightIcon}}"></template>
+            <slot name="right-icon"></slot>
+        </block>
+    </view>
+</view>
+
+<wxs module="_" src="../common/utils.wxs"/>

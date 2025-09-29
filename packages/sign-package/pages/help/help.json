@@ -1,0 +1,14 @@
+{
+  "usingComponents": {
+    "t-dialog": "miniprogram_npm/tdesign-miniprogram/dialog/dialog",
+    "t-cell": "miniprogram_npm/tdesign-miniprogram/cell/cell",
+    "t-popup": "miniprogram_npm/tdesign-miniprogram/popup/popup",
+    "t-cell-group": "miniprogram_npm/tdesign-miniprogram/cell-group/cell-group",
+    "ad": "packages/sign-package/pages/help/components/ad/ad",
+    "no-data": "packages/sign-package/pages/help/components/no-data/no-data",
+    "subscribe": "packages/sign-package/pages/help/components/subscribe/subscribe",
+    "watermark": "packages/sign-package/pages/help/components/watermark/watermark"
+  },
+  "navigationStyle": "default",
+  "navigationBarTitleText": "使用帮助"
+}

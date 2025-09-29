@@ -1,0 +1,31 @@
+<view class="container">
+    <view class="title">响铃配置</view>
+    <t-cell title="实时学习响铃">
+        <t-switch bind:change="ringing" size="small" slot="note" value="{{ringing}}"></t-switch>
+        <view slot="description">
+            <view>实时学习页面检测到新学习任务时响铃提醒</view>
+            <view>部分小程序可能不生效，请自行测试</view>
+            <view>必须开启响铃，才能启用自动操作</view>
+        </view>
+    </t-cell>
+</view>
+<view class="container">
+    <view class="title">自动操作配置</view>
+    <t-cell title="{{item}}" wx:for="{{types}}" wx:key="idx">
+        <t-switch bind:change="auto" data-index="{{index}}" disabled="{{!ext[index].canUse}}" size="small" slot="note" value="{{util.hasItem(auto,index)&&ringing}}"></t-switch>
+        <view slot="description">
+            <text>{{ext[index].desc}}</text>
+        </view>
+    </t-cell>
+</view>
+
+<wxs module="util">
+module.exports = ({
+  hasItem: (function(arr, item) {
+    if (!arr || arr.length == 0) return (false);;
+    for (var i = 0; i < arr.length; i++)
+      if (arr[((nt_0 = (i), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))] === item) return (true);;
+    return (false)
+  }),
+});
+</wxs>

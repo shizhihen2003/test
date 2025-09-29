@@ -1,0 +1,14 @@
+{
+  "usingComponents": {
+    "t-button": "miniprogram_npm/tdesign-miniprogram/button/button",
+    "t-upload": "miniprogram_npm/tdesign-miniprogram/upload/upload",
+    "t-input": "miniprogram_npm/tdesign-miniprogram/input/input",
+    "ad": "packages/sign-package/pages/group/components/ad/ad",
+    "no-data": "packages/sign-package/pages/group/components/no-data/no-data",
+    "subscribe": "packages/sign-package/pages/group/components/subscribe/subscribe",
+    "watermark": "packages/sign-package/pages/group/components/watermark/watermark"
+  },
+  "navigationBarTitleText": "群聊学习",
+  "navigationStyle": "default",
+  "navigationBarBackgroundColor": "#f3f3f3"
+}

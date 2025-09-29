@@ -1,0 +1,21 @@
+<watermark text="{{watermark}}"></watermark>
+<view class="notice">
+    <t-notice-bar content="{{notice}}" marquee="{{({speed:60,loop:-1,delay:0})}}" prefixIcon="sound" visible="true"></t-notice-bar>
+</view>
+<ad aid="{{adId}}" margin="10rpx 30rpx"></ad>
+<view class="container">
+    <view bind:tap="to" class="item" data-item="{{item}}" wx:for="{{activities}}" wx:key="index">
+        <image class="item-logo" mode="aspectFill" src="{{item.img}}"></image>
+        <view class="item-info">
+            <view class="item-name">{{item.type}}{{item.activeType}}</view>
+            <view class="item-desc">
+                <view>活动名称：{{item.name}}</view>
+                <view>截止时间：{{item.time}}</view>
+            </view>
+        </view>
+    </view>
+</view>
+<no-data text="正在加载" wx:if="{{!isLoad}}"></no-data>
+<no-data text="暂无活动" wx:if="{{isLoad&&!activities.length}}"></no-data>
+<t-fab ariaLabel="刷新" bind:click="onPullDownRefresh" icon="refresh"></t-fab>
+<view style="height:200rpx"></view>

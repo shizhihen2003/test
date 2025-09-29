@@ -1,0 +1,56 @@
+<t-tabs bind:change="tab" theme="tag" value="{{tab}}">
+    <t-tab-panel label="常用位置" value="location"></t-tab-panel>
+    <t-tab-panel label="常用照片" value="objectId"></t-tab-panel>
+</t-tabs>
+<view wx:if="{{tab=='location'}}">
+    <view class="desc">非会员可设置1个常用地址，会员尊享{{max}}个常用地址</view>
+    <view class="container" wx:for="{{locations}}" wx:key="idx">
+        <t-cell>
+            <view slot="title">
+                <text>{{item.tag}}</text>
+                <text class="vip-item" wx:if="{{index&&!vip}}">会员专享</text>
+            </view>
+            <t-icon bind:click="delete" color="black" data-item="{{item}}" name="delete" size="36rpx" slot="right-icon"></t-icon>
+            <view slot="description">
+                <view>经度：{{item.longitude}}</view>
+                <view>纬度：{{item.latitude}}</view>
+                <view>地址：{{item.address}}</view>
+            </view>
+        </t-cell>
+    </view>
+    <view style="height:50vh"></view>
+    <view class="bottom-container">
+        <view class="input-box">
+            <t-input bind:change="input" data-input="location.tag" label="标签" maxlength="8" placeholder="仅自己可见，不能重复" value="{{location.tag}}"></t-input>
+            <t-input bind:change="input" data-input="location.latitude" label="纬度" placeholder="点击下方地图选点" type="digit" value="{{location.latitude}}"></t-input>
+            <t-input bind:change="input" data-input="location.longitude" label="经度" placeholder="点击下方地图选点" type="digit" value="{{location.longitude}}"></t-input>
+            <t-input bind:change="input" data-input="location.address" label="位置" placeholder="教师端可见，留空时不上传位置" value="{{location.address}}"></t-input>
+        </view>
+        <view class="button-box">
+            <t-button block bind:tap="chooseLocation" theme="light">地图选点</t-button>
+            <t-button block bindtap="addLocation" disabled="{{locations.length>=max}}" theme="primary">添加</t-button>
+        </view>
+    </view>
+</view>
+<view wx:if="{{tab=='objectId'}}">
+    <view class="desc">非会员可设置1个常用照片，会员尊享10个常用照片</view>
+    <view class="container" wx:for="{{objectIds}}" wx:key="idx">
+        <t-cell>
+            <view slot="title">
+                <text>{{item.tag}}</text>
+                <text class="vip-item" wx:if="{{index&&!vip}}">会员专享</text>
+            </view>
+            <t-icon bind:click="delete" color="black" data-item="{{item}}" name="delete" size="36rpx" slot="right-icon"></t-icon>
+            <t-avatar image="https://p.cldisk.com/star3/origin/{{item.content}}.png" shape="round" slot="left-icon"></t-avatar>
+        </t-cell>
+    </view>
+    <view style="height:50vh"></view>
+    <view class="bottom-container">
+        <view class="input-box">
+            <t-input bind:change="input" data-input="objectId.tag" label="标签" maxlength="8" placeholder="仅自己可见，不能重复" value="{{objectId.tag}}"></t-input>
+        </view>
+        <view class="button-box">
+            <t-button block bindtap="addPhoto" disabled="{{objectIds.length>=max}}" theme="primary">上传图片</t-button>
+        </view>
+    </view>
+</view>

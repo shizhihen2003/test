@@ -1,0 +1,47 @@
+<watermark text="{{watermark}}"></watermark>
+<view class="search">
+    <t-search bind:change="search" bind:clear="search" placeholder="搜索课程，不支持拼音" shape="round"></t-search>
+    <view class="search-desc" wx:if="{{search.query&&search.courses.length}}">为您找到{{search.courses.length}}门包含『{{search.query}}』的课程</view>
+    <view class="search-desc" wx:if="{{search.query&&!search.courses.length}}">没有找到包含『{{search.query}}』的课程</view>
+</view>
+<ad aid="{{adId}}" margin="10rpx 30rpx"></ad>
+<view class="container">
+    <view bind:tap="toBatch" class="item" wx:if="{{batch.flag&&vip}}">
+        <view class="item-logo">聚合课程</view>
+        <view class="item-info">
+            <view class="item-name">聚合课程</view>
+            <view class="item-desc">
+                <view>数量：{{batch.courses.length}}门课程</view>
+            </view>
+        </view>
+    </view>
+    <view bind:longpress="batch" bind:tap="to" class="item" data-item="{{item}}" wx:for="{{search.courses.length?search.courses:courses}}" wx:key="index">
+        <image class="item-logo" mode="aspectFill" src="{{util.toHttps(item.img)}}"></image>
+        <view class="item-info">
+            <view class="item-name {{batch.flag&&util.hasItem(item,batch.courses)?'brand':''}}">{{item.courseName}}</view>
+            <view class="item-desc">
+                <view>教师：{{item.teacherName}}</view>
+                <view>班级：{{item.className}}</view>
+            </view>
+        </view>
+    </view>
+</view>
+<no-data text="正在加载" wx:if="{{!isLoad}}"></no-data>
+<no-data text="暂无课程" wx:if="{{isLoad&&!courses.length}}"></no-data>
+<no-data text="没有符合条件的课程" wx:if="{{isLoad&&courses.length&&!search.courses.length&&search.query}}"></no-data>
+<t-fab ariaLabel="刷新" bind:click="onPullDownRefresh" icon="refresh"></t-fab>
+<view style="height:200rpx"></view>
+
+<wxs module="util">
+module.exports = ({
+  toHttps: (function(url) {
+    if (!url) return (url);;
+    return (url.replace("http:", "https:"))
+  }),
+  hasItem: (function(item, list) {
+    for (var i = 0; i < list.length; i++)
+      if (list[((nt_0 = (i), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))].courseId == item.courseId && list[((nt_1 = (i), null == nt_1 ? undefined : 'number' === typeof nt_1 ? nt_1 : "" + nt_1))].classId == item.classId) return (true);;
+    return (false)
+  }),
+});
+</wxs>

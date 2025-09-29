@@ -1,0 +1,4 @@
+<view class="ad-box" style="margin:{{margin}};">
+    <ad-custom bind:close="reopen" bind:error="error" unitId="{{aid}}" wx:if="{{!close&&aid}}"></ad-custom>
+    <view class="text" wx:if="{{close||!aid}}">{{ad_text}}</view>
+</view>

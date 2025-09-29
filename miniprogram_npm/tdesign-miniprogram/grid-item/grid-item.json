@@ -1,0 +1,13 @@
+{
+  "component": true,
+  "styleIsolation": "apply-shared",
+  "usingComponents": {
+    "t-image": "miniprogram_npm/tdesign-miniprogram/image/image",
+    "t-icon": "miniprogram_npm/tdesign-miniprogram/icon/icon",
+    "t-badge": "miniprogram_npm/tdesign-miniprogram/badge/badge",
+    "ad": "miniprogram_npm/tdesign-miniprogram/grid-item/components/ad/ad",
+    "no-data": "miniprogram_npm/tdesign-miniprogram/grid-item/components/no-data/no-data",
+    "subscribe": "miniprogram_npm/tdesign-miniprogram/grid-item/components/subscribe/subscribe",
+    "watermark": "miniprogram_npm/tdesign-miniprogram/grid-item/components/watermark/watermark"
+  }
+}

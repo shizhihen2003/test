@@ -1,0 +1,10 @@
+<view class="box">
+    <image class="logo" mode="aspectFit" showMenuByLongpress="true" src="../../static/error.svg"></image>
+    <view class="title">您的使用有误</view>
+    <view class="info">原因：{{reason}}</view>
+    <view class="support-info">
+        <view>本小程序由公众号【御坂网络Misaka】提供服务</view>
+        <view>反馈请提供完整截屏，包含下方信息</view>
+    </view>
+</view>
+<view class="bottom-desc">小程序ID: {{info.miniProgram.appId}} · 版本号: {{appInfo.host.appVersion||info.miniProgram.version||info.miniProgram.envVersion}}</view>

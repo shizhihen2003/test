@@ -1,0 +1,28 @@
+<view bind:longpress="showSteps" class="notice">
+    <t-notice-bar content="{{notice}}" marquee="{{({speed:60,loop:-1,delay:0})}}" prefixIcon="sound" visible="true"></t-notice-bar>
+</view>
+<view>
+    <t-radio-group borderless bind:change="switchUnit" defaultValue="0" tClass="radio-box">
+        <t-radio block="" label="时长" value="time"></t-radio>
+        <t-radio block="" label="数量" value="number"></t-radio>
+        <t-radio block="" label="里程" value="distance"></t-radio>
+        <t-radio block="" label="热量" value="calorie"></t-radio>
+        <t-radio block="" label="跑步" value="steps" wx:if="{{showSteps}}"></t-radio>
+    </t-radio-group>
+</view>
+<view class="input-box" wx:if="{{unit=='steps'}}">
+    <t-input align="left" bind:change="input" data-input="username" label="ZeppLife" placeholder="请输入账号" value="{{username}}"></t-input>
+    <t-input align="left" bind:change="input" data-input="password" label="密码" placeholder="请输入密码" value="{{password}}"></t-input>
+    <t-input align="right" bind:change="input" data-input="steps" label="运动量" placeholder="必须大于{{mini.steps||0}}" suffix="步" type="number" value="{{steps}}"></t-input>
+</view>
+<view class="input-box" wx:if="{{unit!='steps'}}">
+    <t-input align="right" bind:change="input" data-input="sports[{{index}}].value" label="{{item.name}}" placeholder="0" suffix="{{units[unit]}}" type="number" value="{{item.value}}" wx:for="{{sports}}" wx:key="index"></t-input>
+</view>
+<view style="height:450rpx"></view>
+<view class="bottom">
+    <view class="button-box">
+        <t-button block bind:tap="shareToWeRun" size="large" theme="primary" wx:if="{{unit!='steps'}}">立即打卡</t-button>
+        <t-button block bind:tap="steps" size="large" theme="primary" wx:if="{{unit=='steps'}}">立即更新步数</t-button>
+    </view>
+    <view class="desc">{{notice}}</view>
+</view>

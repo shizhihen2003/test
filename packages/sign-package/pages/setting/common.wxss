@@ -1,0 +1,68 @@
+.container {
+    --td-cell-vertical-padding: 24rpx;
+    --td-cell-title-font-size: 34rpx;
+    --td-cell-border-right-space: 20rpx;
+    --td-cell-description-font-size: 26rpx;
+    --td-cell-description-color: #919191;
+    --td-cell-description-line-height: 36rpx;
+    --td-cell-border-color: #fff;
+    border-radius: var(--radius);
+    margin: var(--margin);
+    overflow: hidden
+}
+
+.desc {
+    font-size: 26rpx;
+    margin: 30rpx;
+    opacity: .6;
+    text-align: center
+}
+
+.bottom-container {
+    background: #fff;
+    border-radius: 30rpx 30rpx 0 0;
+    bottom: 0;
+    left: 0;
+    padding-bottom: 80rpx;
+    position: fixed;
+    width: 100vw
+}
+
+.input-box {
+    --td-input-vertical-padding: 20rpx;
+    --td-input-border-left-space: 20rpx;
+    --td-input-border-right-space: 20rpx;
+    --td-input-placeholder-text-font-size: 26rpx;
+    background: #fff;
+    margin: 40rpx
+}
+
+.button-box {
+    display: -webkit-flex;
+    display: flex;
+    gap: 20rpx;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin: 40rpx;
+    width: 670rpx
+}
+
+.image-box {
+    -webkit-align-items: left;
+    align-items: left;
+    background: none;
+    background: #fff;
+    margin-bottom: 15rpx
+}
+
+.vip-item {
+    background: var(--color);
+    border-radius: 999rpx;
+    color: #fff;
+    font-size: 20rpx;
+    font-weight: 400;
+    margin-left: 15rpx;
+    padding: 6rpx 18rpx;
+    position: relative;
+    top: -6rpx
+}

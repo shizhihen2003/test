@@ -1,0 +1,44 @@
+<view class="save-button">
+    <t-button block bind:tap="save" theme="primary">保存修改</t-button>
+</view>
+<view class="container">
+    <t-cell arrow hover bind:click="openPopup" data-index="{{index}}" title="{{item.courseName}}" wx:for="{{courses}}" wx:key="idx">
+        <view slot="description">班级：{{item.className}}</view>
+        <view slot="note">
+            <view wx:if="{{signConfig[index].location.longitude}}">已配置位置</view>
+            <view wx:if="{{signConfig[index].objectId}}">已配置图片</view>
+        </view>
+    </t-cell>
+</view>
+<t-popup bind:visible-change="closePopup" placement="bottom" visible="{{popup.show}}">
+    <view class="popup">
+        <image class="popup-logo" mode="aspectFill" src="{{courses[popup.index].img}}"></image>
+        <view class="popup-title">{{courses[popup.index].courseName}}</view>
+        <view class="popup-desc">
+            <view>班级：{{courses[popup.index].className}}</view>
+            <view>教师：{{courses[popup.index].teacherName}}</view>
+            <view>当前账号：{{userinfo.name}} {{userinfo.username}}</view>
+        </view>
+        <view class="popup-item">
+            <view class="popup-item-title">默认位置信息</view>
+            <view class="input-box">
+                <t-input bind:change="input" data-input="signConfig[{{popup.index}}].location.longitude" label="经度" placeholder="请点击地图选点" value="{{signConfig[popup.index].location.longitude}}"></t-input>
+                <t-input bind:change="input" data-input="signConfig[{{popup.index}}].location.latitude" label="纬度" placeholder="请点击地图选点" value="{{signConfig[popup.index].location.latitude}}"></t-input>
+                <t-input bind:change="input" data-input="signConfig[{{popup.index}}].location.address" label="地址" placeholder="请输入教师端显示的位置名称" value="{{signConfig[popup.index].location.address}}"></t-input>
+            </view>
+            <view class="button-box">
+                <t-button block bind:tap="getLocation" size="extra-small" theme="light">当前定位</t-button>
+                <t-button block bind:tap="chooseLocation" size="extra-small" theme="light">地图选点</t-button>
+            </view>
+        </view>
+        <view class="popup-item">
+            <view class="popup-item-title">默认拍照信息</view>
+            <t-cell bind:click="photo" class="input-box" title="照片">
+                <t-avatar image="https://p.cldisk.com/star3/origin/{{signConfig[popup.index].objectId}}.png" shape="round" slot="note" wx:if="{{signConfig[popup.index].objectId}}"></t-avatar>
+                <t-avatar shape="round" slot="note" wx:else>未配置</t-avatar>
+                <view slot="description" wx:if="{{signConfig[popup.index].objectId}}">{{signConfig[popup.index].objectId}}</view>
+            </t-cell>
+        </view>
+    </view>
+</t-popup>
+<view style="height:200rpx"></view>

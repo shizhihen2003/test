@@ -1,0 +1,44 @@
+<view class="desc">
+    <view>✨ 随意修改可能导致小程序不可用</view>
+</view>
+<view class="container">
+    <view class="title">学习配置</view>
+    <t-cell description="滑块验证码、点击图片验证码等，暂不支持关闭" title="自动通过人机验证">
+        <t-switch disabled size="small" slot="note" value="{{true}}"></t-switch>
+    </t-cell>
+    <t-cell description="在签到页面显示签退的快捷入口，暂不支持关闭" title="显示签退">
+        <t-switch disabled size="small" slot="note" value="{{true}}"></t-switch>
+    </t-cell>
+    <t-cell title="聚合课程">
+        <t-switch bind:change="batch" size="small" slot="note" value="{{batch}}"></t-switch>
+        <view slot="description">
+            <view>开启后，支持同时拉取多门课程的签到活动</view>
+            <view>长按课程可以聚合多门课程，仅会员生效</view>
+        </view>
+    </t-cell>
+    <t-cell title="自动绕过位置标红检测">
+        <t-switch bind:change="location" size="small" slot="note" value="{{location}}"></t-switch>
+        <view slot="description">
+            <view>防止被检测为虚拟定位作弊，</view>
+            <view>关闭后教师端会显示疑似作弊，修改后立即生效</view>
+        </view>
+    </t-cell>
+    <t-cell arrow hover bordered="" description="为每个账号设置不同的配置，适合进阶用户" title="差异化配置" url="./users" wx:if="{{accounts.length}}"></t-cell>
+    <t-cell arrow hover bordered="" description="设置实时学习的默认操作和响铃" title="实时学习配置" url="./im" wx:if="{{accounts.length}}"></t-cell>
+    <t-cell arrow hover bordered="" description="设置常用位置、常用照片，仅会员生效" title="常用信息配置" url="./common" wx:if="{{accounts.length}}"></t-cell>
+    <t-cell arrow hover bordered="" description="为各个课程设置默认的签到信息" title="课程默认配置" url="./automatic" wx:if="{{accounts.length}}"></t-cell>
+</view>
+<t-cell-group tClass="container" wx:if="{{isAdmin}}">
+    <view class="title">管理员操作</view>
+    <t-cell arrow hover bind:click="bind" bordered="" title="绑定管理账号"></t-cell>
+    <t-cell arrow hover bind:click="admin" bordered="" data-page="texts" title="内容管理"></t-cell>
+</t-cell-group>
+<t-cell-group tClass="container">
+    <view class="title">关于</view>
+    <t-cell bordered="" note="{{env}}" title="环境"></t-cell>
+    <t-cell bordered="" note="{{version}}" title="版本号"></t-cell>
+    <t-cell hover bind:click="feedback" bordered="" rightIcon="{{({name:'chat-bubble-help',size:'32rpx'})}}" title="问题反馈"></t-cell>
+    <t-cell hover bind:click="close" bordered="" rightIcon="{{({name:'refresh',size:'32rpx'})}}" tClass="blue" title="重启小程序"></t-cell>
+</t-cell-group>
+<t-dialog bind:cancel="closeDialog" cancelBtn="取消" confirmBtn="{{dialog.confirm}}" content="{{dialog.content}}" title="{{dialog.title}}" visible="{{dialog&&dialog.show}}"></t-dialog>
+<view style="height:200rpx"></view>

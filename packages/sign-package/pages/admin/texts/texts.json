@@ -1,0 +1,18 @@
+{
+  "usingComponents": {
+    "t-switch": "miniprogram_npm/tdesign-miniprogram/switch/switch",
+    "t-cell": "miniprogram_npm/tdesign-miniprogram/cell/cell",
+    "t-textarea": "miniprogram_npm/tdesign-miniprogram/textarea/textarea",
+    "t-button": "miniprogram_npm/tdesign-miniprogram/button/button",
+    "t-notice-bar": "miniprogram_npm/tdesign-miniprogram/notice-bar/notice-bar",
+    "t-input": "miniprogram_npm/tdesign-miniprogram/input/input",
+    "t-upload": "miniprogram_npm/tdesign-miniprogram/upload/upload",
+    "t-popup": "miniprogram_npm/tdesign-miniprogram/popup/popup",
+    "ad": "packages/sign-package/pages/admin/texts/components/ad/ad",
+    "no-data": "packages/sign-package/pages/admin/texts/components/no-data/no-data",
+    "subscribe": "packages/sign-package/pages/admin/texts/components/subscribe/subscribe",
+    "watermark": "packages/sign-package/pages/admin/texts/components/watermark/watermark"
+  },
+  "navigationStyle": "default",
+  "navigationBarTitleText": "Misaka 管理模块"
+}

@@ -1,0 +1,16 @@
+{
+  "navigationStyle": "default",
+  "navigationBarTitleText": "",
+  "navigationBarBackgroundColor": "#f3f3f3",
+  "usingComponents": {
+    "t-button": "miniprogram_npm/tdesign-miniprogram/button/button",
+    "t-input": "miniprogram_npm/tdesign-miniprogram/input/input",
+    "t-collapse": "miniprogram_npm/tdesign-miniprogram/collapse/collapse",
+    "t-collapse-panel": "miniprogram_npm/tdesign-miniprogram/collapse-panel/collapse-panel",
+    "t-dialog": "miniprogram_npm/tdesign-miniprogram/dialog/dialog",
+    "ad": "packages/sign-package/pages/vip/components/ad/ad",
+    "no-data": "packages/sign-package/pages/vip/components/no-data/no-data",
+    "subscribe": "packages/sign-package/pages/vip/components/subscribe/subscribe",
+    "watermark": "packages/sign-package/pages/vip/components/watermark/watermark"
+  }
+}

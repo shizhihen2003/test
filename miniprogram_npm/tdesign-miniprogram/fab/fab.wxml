@@ -1,0 +1,3 @@
+<import src="./template/view.wxml"></import>
+<import src="./template/draggable.wxml"></import>
+<template is="{{draggable?'draggable':'view'}}" data="{{prefix:prefix,classPrefix:classPrefix,style:style,customStyle:customStyle,moveStyle:moveStyle,draggable:draggable,buttonData:buttonData}}"></template>

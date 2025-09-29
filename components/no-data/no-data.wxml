@@ -1,0 +1,5 @@
+<view class="view-no-data">
+    <image class="image-no-data" mode="aspectFit" src="./no-data.svg"></image>
+    <text class="text-no-data">{{text}}</text>
+    <text class="desc-no-data" wx:if="{{desc}}">{{desc}}</text>
+</view>

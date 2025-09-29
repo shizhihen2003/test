@@ -1,0 +1,17 @@
+{
+  "usingComponents": {
+    "t-cell": "miniprogram_npm/tdesign-miniprogram/cell/cell",
+    "t-button": "miniprogram_npm/tdesign-miniprogram/button/button",
+    "t-input": "miniprogram_npm/tdesign-miniprogram/input/input",
+    "t-tabs": "miniprogram_npm/tdesign-miniprogram/tabs/tabs",
+    "t-icon": "miniprogram_npm/tdesign-miniprogram/icon/icon",
+    "t-tab-panel": "miniprogram_npm/tdesign-miniprogram/tab-panel/tab-panel",
+    "t-avatar": "miniprogram_npm/tdesign-miniprogram/avatar/avatar",
+    "ad": "packages/sign-package/pages/setting/components/ad/ad",
+    "no-data": "packages/sign-package/pages/setting/components/no-data/no-data",
+    "subscribe": "packages/sign-package/pages/setting/components/subscribe/subscribe",
+    "watermark": "packages/sign-package/pages/setting/components/watermark/watermark"
+  },
+  "navigationStyle": "default",
+  "navigationBarTitleText": "常用信息配置"
+}

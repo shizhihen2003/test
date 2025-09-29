@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "t-dialog": "miniprogram_npm/tdesign-miniprogram/dialog/dialog",
+    "ad": "components/subscribe/components/ad/ad",
+    "no-data": "components/subscribe/components/no-data/no-data",
+    "subscribe": "components/subscribe/components/subscribe/subscribe",
+    "watermark": "components/subscribe/components/watermark/watermark"
+  }
+}

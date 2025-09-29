@@ -1,0 +1,40 @@
+<ad aid="{{adId}}" margin="10rpx 30rpx"></ad>
+<view wx:if="{{!questions.length}}">
+    <view bind:tap="begin" class="bank-item container">
+        <view class="title">
+            <view>WAADRI 题库</view>
+            <view class="color-font">开始作答 ></view>
+        </view>
+        <view class="desc">
+            <text class="black">作者</text>：WAADRI</view>
+        <view class="desc">
+            <text class="black">说明</text>：答题得分高于90分才能加入QQ群、使用部分进阶功能</view>
+    </view>
+</view>
+<view wx:if="{{questions.length}}">
+    <view class="question-container">
+        <view class="title">
+            <view>第<text class="color-font"> {{nowIndex+1}} / {{questions.length}} </text>题</view>
+            <view>得分<text class="color-font"> {{score}} / 100 </text>分</view>
+        </view>
+        <view class="question">{{questions[nowIndex].question}}</view>
+    </view>
+    <button bind:tap="click" class="option {{questions[nowIndex].choose==item.key&&!confirm?'option-active':''}} {{questions[nowIndex].correct==item.key&&confirm?'option-right':''}} {{questions[nowIndex].correct!=item.key&&item.key==questions[nowIndex].choose&&confirm?'option-fail':''}}" data-key="{{item.key}}" wx:if="{{item.value}}" wx:for="{{questions[nowIndex].options}}" wx:key="idx">
+        <view class="option-index">{{['A','B','C','D','E','F','G'][index]}}</view>
+        <view class="option-value">{{item.value}}</view>
+    </button>
+    <view class="button-box">
+        <t-button block bind:tap="confirm" size="large" theme="primary" wx:if="{{!confirm}}">{{questions[nowIndex].choose?'确认答案':'直接看解析'}}</t-button>
+        <t-button block bind:tap="next" disabled="{{clickCD}}" size="large" theme="primary" wx:if="{{confirm&&nowIndex!=questions.length-1}}">{{clickCD?clickCD+'s':''}} 下一题</t-button>
+        <t-button block bind:tap="finish" disabled="{{clickCD}}" size="large" theme="primary" wx:if="{{confirm&&nowIndex==questions.length-1}}">{{clickCD?clickCD+'s':''}} 完成作答</t-button>
+    </view>
+    <view class="analysis-container" wx:if="{{confirm&&questions[nowIndex].analysis}}">
+        <view class="title">官方解答</view>
+        <view class="analysis">{{questions[nowIndex].analysis}}</view>
+    </view>
+    <t-dialog bind:confirm="closeDialog" confirmBtn="{{({content:'知道了',variant:'base'})}}" content="{{dialog}}" title="答题失败" visible="{{dialog}}" wx:if="{{score<90}}"></t-dialog>
+    <t-dialog bind:confirm="award" confirmBtn="{{({content:'领取奖励',variant:'base'})}}" content="{{dialog}}" title="答题成功" visible="{{dialog}}" wx:if="{{score>=90}}">
+        <t-input borderless clearable bind:change="input" class="dialog-input" data-input="mobile" placeholder="请输入学习通手机号" slot="content" value="{{mobile}}"></t-input>
+    </t-dialog>
+</view>
+<view style="height:200rpx"></view>

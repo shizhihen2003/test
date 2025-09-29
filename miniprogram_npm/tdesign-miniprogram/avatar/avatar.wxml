@@ -1,0 +1,15 @@
+<import src="../common/template/icon.wxml"></import>
+<view class="{{classPrefix}}__wrapper class {{prefix}}-class" style="{{_._style( [_this.getStyles(isShow),style,customStyle] )}}">
+    <t-badge color="{{badgeProps.color||''}}" content="{{badgeProps.content||''}}" count="{{badgeProps.count||0}}" dot="{{badgeProps.dot||false}}" maxCount="{{badgeProps.maxCount||99}}" offset="{{badgeProps.offset||[]}}" shape="{{badgeProps.shape||'circle'}}" showZero="{{badgeProps.showZero||false}}" size="{{badgeProps.size||'medium'}}" tClass="{{badgeProps.tClass}}" tClassContent="{{badgeProps.tClassContent}}" tClassCount="{{badgeProps.tClassCount}}">
+        <view ariaHidden="{{ariaHidden}}" ariaLabel="{{ariaLabel||alt||'头像'}}" ariaRole="{{ariaRole||'img'}}" class="{{_this.getClass(classPrefix,size||'medium',shape,bordered)}} {{prefix}}-class-image" style="{{_this.getSize(size,systemInfo)}}">
+            <t-image bind:error="onLoadError" error="{{alt||'default'}}" lazy="{{imageProps&&imageProps.lazy||false}}" loading="{{imageProps&&imageProps.loading||'default'}}" mode="{{imageProps&&imageProps.mode||'aspectFill'}}" shape="{{imageProps&&imageProps.shape||'round'}}" src="{{image}}" style="{{imageProps&&imageProps.style||''}}" tClass="{{prefix}}-image {{classPrefix}}__image" tClassLoad="{{prefix}}-class-alt" webp="{{imageProps&&imageProps.webp||false}}" wx:if="{{image}}"></t-image>
+            <template is="icon" data="{{tClass:classPrefix+'__icon '+prefix+'-class-icon',name:iconName,...iconData}}" wx:elif="{{iconName||_.isNoEmptyObj(iconData)}}"></template>
+            <view class="{{classPrefix}}__text {{prefix}}-class-content" wx:else>
+                <slot></slot>
+            </view>
+        </view>
+    </t-badge>
+</view>
+
+<wxs module="_" src="../common/utils.wxs"/>
+<wxs module="_this" src="avatar.wxs"/>

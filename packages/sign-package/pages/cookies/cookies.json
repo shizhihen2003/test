@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "ad": "packages/sign-package/pages/cookies/components/ad/ad",
+    "no-data": "packages/sign-package/pages/cookies/components/no-data/no-data",
+    "subscribe": "packages/sign-package/pages/cookies/components/subscribe/subscribe",
+    "watermark": "packages/sign-package/pages/cookies/components/watermark/watermark"
+  }
+}

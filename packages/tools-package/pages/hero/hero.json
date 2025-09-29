@@ -1,0 +1,14 @@
+{
+  "usingComponents": {
+    "t-tabs": "miniprogram_npm/tdesign-miniprogram/tabs/tabs",
+    "t-tab-panel": "miniprogram_npm/tdesign-miniprogram/tab-panel/tab-panel",
+    "t-search": "miniprogram_npm/tdesign-miniprogram/search/search",
+    "t-popup": "miniprogram_npm/tdesign-miniprogram/popup/popup",
+    "ad": "packages/tools-package/pages/hero/components/ad/ad",
+    "no-data": "packages/tools-package/pages/hero/components/no-data/no-data",
+    "subscribe": "packages/tools-package/pages/hero/components/subscribe/subscribe",
+    "watermark": "packages/tools-package/pages/hero/components/watermark/watermark"
+  },
+  "navigationBarTitleText": "王者战力查询",
+  "navigationStyle": "default"
+}

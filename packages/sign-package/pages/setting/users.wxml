@@ -1,0 +1,16 @@
+<view class="container" wx:for="{{users}}" wx:key="idx">
+    <t-cell tClass="name" title="{{item.name}}的配置项"></t-cell>
+    <t-cell hover bind:click="input" data-input="{{edit}}" data-item="{{item}}" rightIcon="{{({name:'edit-2',size:'32rpx'})}}" wx:for="{{edits}}" wx:for-item="edit" wx:key="idx2">
+        <view slot="title">{{edit.label}}</view>
+        <view slot="note">{{item[edit.value]}}</view>
+        <view slot="description" wx:if="{{edit.description}}">
+            <text>{{edit.description}}</text>
+        </view>
+    </t-cell>
+    <t-cell hover bind:click="photo" data-item="{{item}}" title="帅照">
+        <t-avatar image="https://p.cldisk.com/star3/origin/{{item.face}}.png" shape="round" slot="note" wx:if="{{item.face}}"></t-avatar>
+        <t-avatar shape="round" slot="note" wx:else>未配置</t-avatar>
+        <view slot="description">不是用于拍照考勤的，官方尚未启用</view>
+    </t-cell>
+</view>
+<view style="height:200rpx"></view>

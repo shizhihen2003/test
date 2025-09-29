@@ -1,0 +1,167 @@
+<ad aid="{{adId}}" margin="10rpx 30rpx"></ad>
+<watermark text="{{watermark}}"></watermark>
+<view class="container" hidden="{{loading}}">
+    <view class="title" wx:if="{{info.id}}">{{types[info.otherId||1-info.ifphoto]}}</view>
+    <view class="title" wx:if="{{!info.id}}">二维码学习</view>
+    <view class="item" wx:if="{{info.name}}">
+        <view class="item-label">学习名称</view>
+        <view class="item-value">{{info.name}}</view>
+    </view>
+    <view class="item" wx:if="{{info.id}}">
+        <view class="item-label">已签人数</view>
+        <view class="item-value" wx:if="{{!vip}}">仅会员可查</view>
+        <view class="item-value" wx:if="{{vip&&night}}">凌晨 0:00 - 5:59 不支持查看</view>
+        <view class="item-value" wx:if="{{vip&&!night}}">
+            <view>
+                <text>{{signCount}}</text>
+                <text wx:if="{{nowTime-signCountTime>0}}"> ( {{nowTime-signCountTime}}s 前</text>
+                <text wx:if="{{nowTime-signCountTime>0&&nowTime-signCountTime<20}}"> , {{20+signCountTime-nowTime}}s 后可刷新</text>
+                <text wx:if="{{nowTime-signCountTime>0}}"> )</text>
+            </view>
+            <view bind:tap="getSignCount" class="brand" wx:if="{{nowTime-signCountTime>=20}}">点击刷新已签人数</view>
+        </view>
+    </view>
+    <view bind:tap="copy" class="item" data-text="{{info.id}}" wx:if="{{info.id}}">
+        <view class="item-label">学习ID</view>
+        <view class="item-value">{{info.id}}</view>
+    </view>
+    <view class="item" wx:if="{{checked.length==1}}">
+        <view class="item-label">当前用户</view>
+        <view class="item-value">{{checked[0].name}} {{checked[0].username||'无可学习账号，请先添加账号'}}</view>
+    </view>
+    <view class="item" wx:if="{{info.endtimeStr}}">
+        <view class="item-label">截止时间</view>
+        <view class="item-value">
+            <view>{{info.endtimeStr}}</view>
+            <view wx:if="{{info.nowTime-info.endTime>3600*1000}}">(已结束1小时以上，不支持操作)</view>
+        </view>
+    </view>
+    <view class="item" wx:if="{{info.id&&hasValidate}}">
+        <view class="item-label">滑块验证</view>
+        <view class="item-value">有，且支持自动通过</view>
+    </view>
+    <view class="item" wx:if="{{info.openSignOutFlag&&!info.signInId}}">
+        <view class="item-label">签退</view>
+        <view bind:tap="toSignOut" class="item-value click-color" wx:if="{{info.signOutId}}">去签退</view>
+        <view class="item-value" wx:if="{{!info.signOutId}}">未开始</view>
+    </view>
+    <view class="item" wx:if="{{info.id&&(info.otherId==4||info.otherId==2&&info.ifopenAddress)}}">
+        <view class="item-label">虚拟定位</view>
+        <view class="item-value">{{locationSafe?'自动绕过虚拟定位标红检测':'不绕过检测'}}</view>
+    </view>
+    <view class="item">
+        <view class="item-label">学习结果</view>
+        <view class="item-value">
+            <text wx:if="{{result}}">{{result}}</text>
+            <view wx:if="{{!result}}">
+                <view wx:for="{{signInfo}}" wx:key="idx">{{item.name}} - {{item.status}} {{item.submittime||''}}</view>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="container" hidden="{{loading||info.nowTime-info.endTime>3600*1000}}" wx:if="{{accounts.length>1&&vip}}">
+    <view bind:tap="check" class="title" data-type="all">学习账号</view>
+    <scroll-view enableFlex class="scroll-view" scrollX="true" style="height:140rpx">
+        <view bind:tap="check" class="account-item {{wxs.checked(item,checked)?'active':''}}" data-item="{{item}}" wx:for="{{accounts}}" wx:key="index">
+            <image class="account-avatar" mode="aspectFill" src="https://photo.chaoxing.com/p/{{item.puid}}_80"></image>
+            <view class="account-name">{{item.name}}</view>
+        </view>
+    </scroll-view>
+</view>
+<view hidden="{{loading||info.nowTime-info.endTime>3600*1000}}">
+    <view class="container" wx:if="{{(info.otherId==0||info.otherId==1)&&!info.ifphoto}}">
+        <view class="button-box">
+            <t-button block bindtap="toVIP" theme="light" wx:if="{{!vip}}">了解会员</t-button>
+            <t-button block bindtap="signin" disabled="{{signCD||!checked.length}}" theme="primary">一键学习 {{signCD?signCD+'s':''}}</t-button>
+        </view>
+    </view>
+    <view class="container" wx:if="{{(info.otherId==0||info.otherId==1)&&info.ifphoto}}">
+        <view class="sign-desc" wx:if="{{vip}}">
+            <text space="emsp">提示：为规避学习通风控策略，请勿频繁点击借用</text>
+        </view>
+        <view class="image-box">
+            <t-upload bind:add="handleAdd" bind:remove="handleRemove" files="{{fileList}}" gridConfig="{{({width:110,height:110,column:5})}}" max="{{checked.length}}" mediaType="{{['image']}}" source="media"></t-upload>
+        </view>
+        <scroll-view enableFlex class="scroll-view" scrollX="true" style="height:72rpx" wx:if="{{objectIds.length}}">
+            <view bind:tap="commonPhoto" class="common-item" data-item="{{item}}" wx:if="{{!index||vip}}" wx:for="{{objectIds}}" wx:key="index">
+                <text>{{item.tag}}</text>
+            </view>
+        </scroll-view>
+        <view class="button-box">
+            <t-button block bindtap="toVIP" theme="light" wx:if="{{!vip}}">了解会员</t-button>
+            <t-button block bindtap="auto" disabled="{{autoGetCD||!vip}}" theme="light">借用图片 {{autoGetCD?autoGetCD+'s':''}}</t-button>
+            <t-button block bindtap="signin" disabled="{{signCD||!checked.length}}" theme="primary">立即学习 {{signCD?signCD+'s':''}}</t-button>
+        </view>
+    </view>
+    <view class="container" wx:if="{{info.otherId==3||info.otherId==5}}">
+        <view class="sign-desc">
+            <text space="emsp">提示：{{signCodeNotice}}</text>
+        </view>
+        <view class="input-box">
+            <t-input bind:blur="checkSignCode" bind:change="input" data-input="signCode" disabled="{{signCodeState}}" placeholder="请输入" type="{{!vip&&signCodeState?'password':'number'}}" value="{{signCode}}">
+                <view slot="label" wx:if="{{info.otherId==3}}">手势</view>
+                <view slot="label" wx:if="{{info.otherId==5}}">考勤码</view>
+                <t-icon color="#1AAC18" name="check-circle-filled" size="40rpx" slot="suffix-icon" wx:if="{{signCodeState}}"></t-icon>
+                <t-icon color="#D84F42" name="error-circle" size="40rpx" slot="suffix-icon" wx:if="{{!signCodeState&&signCode}}"></t-icon>
+            </t-input>
+        </view>
+        <view class="button-box">
+            <t-button block bindtap="toVIP" theme="light" wx:if="{{!vip}}">了解会员</t-button>
+            <t-button block disabled="true" theme="light" wx:if="{{!vip&&needVip.signCode}}">会员直签</t-button>
+            <t-button block bind:tap="auto" disabled="{{autoGetCD}}" theme="light" wx:if="{{(vip||!needVip.signCode)&&!signCodeState}}">自动获取 {{autoGetCD?autoGetCD+'s':''}}</t-button>
+            <t-button block bindtap="signin" disabled="{{signCD||!signCodeState||!checked.length}}" theme="primary">{{!signCodeState?'请先输入':'立即学习'}} {{signCD?signCD+'s':''}}</t-button>
+        </view>
+        <view class="gesture-box" wx:if="{{vip&&signCodeState}}">
+            <image showMenuByLongpress class="gesture" mode="aspectFit" src="{{host}}/api/public/gesture?signCode={{signCode}}"></image>
+        </view>
+    </view>
+    <view class="container" wx:if="{{info.otherId==4}}">
+        <view class="input-box">
+            <t-input bind:change="input" data-input="location.latitude" label="纬度" placeholder="点击下方地图选点" type="digit" value="{{location.latitude}}"></t-input>
+            <t-input bind:change="input" data-input="location.longitude" label="经度" placeholder="点击下方地图选点" type="digit" value="{{location.longitude}}"></t-input>
+            <t-input bind:change="input" data-input="location.address" label="位置" placeholder="教师端可见，留空时不上传位置" value="{{location.address}}"></t-input>
+        </view>
+        <scroll-view enableFlex class="scroll-view" scrollX="true" style="height:72rpx" wx:if="{{locations.length}}">
+            <view bind:tap="commonLocation" class="common-item" data-item="{{item}}" wx:if="{{!index||vip}}" wx:for="{{locations}}" wx:key="index">
+                <text>{{item.tag}}</text>
+            </view>
+        </scroll-view>
+        <view class="button-box">
+            <t-button block bindtap="toVIP" theme="light" wx:if="{{!vip}}">了解会员</t-button>
+            <t-button block bindtap="auto" disabled="{{autoGetCD}}" theme="light" wx:if="{{vip&&info.ifopenAddress}}">自动定位 {{autoGetCD?autoGetCD+'s':''}}</t-button>
+            <t-button block bindtap="auto" disabled="{{autoGetCD}}" theme="light" wx:if="{{vip&&!info.ifopenAddress}}">借用位置 {{autoGetCD?autoGetCD+'s':''}}</t-button>
+            <t-button block bindtap="chooseLocation" theme="light">地图选点</t-button>
+            <t-button block bindtap="signin" disabled="{{signCD||!checked.length}}" theme="primary">立即学习 {{signCD?signCD+'s':''}}</t-button>
+        </view>
+    </view>
+    <view class="container" wx:if="{{info.otherId==2||!info.id}}">
+        <view class="input-box" wx:if="{{!info.id||info.ifopenAddress}}">
+            <t-input bind:change="input" data-input="location.latitude" label="纬度" placeholder="点击下方地图选点" type="digit" value="{{location.latitude}}"></t-input>
+            <t-input bind:change="input" data-input="location.longitude" label="经度" placeholder="点击下方地图选点" type="digit" value="{{location.longitude}}"></t-input>
+            <t-input bind:change="input" data-input="location.address" label="位置" placeholder="教师端可见，留空时不上传位置" value="{{location.address}}"></t-input>
+        </view>
+        <view class="button-box">
+            <t-button block bindtap="toVIP" theme="light" wx:if="{{!vip}}">了解会员</t-button>
+            <t-button block bindtap="auto" disabled="{{autoGetCD}}" theme="light" wx:if="{{vip}}">自动定位 {{autoGetCD?autoGetCD+'s':''}}</t-button>
+            <t-button block bindtap="chooseLocation" theme="light">地图选点</t-button>
+            <t-button block bindtap="signin" disabled="{{!checked.length}}" theme="primary">扫码学习</t-button>
+        </view>
+    </view>
+    <view wx:if="{{options.share!='true'&&checked.length==1&&checked[0].username}}">
+        <t-fab bind:click="share" buttonProps="{{({icon:'share',size:'small'})}}" icon="share" style="left:30rpx" text="请人帮忙" wx:if="{{isApp||!approve}}"></t-fab>
+        <t-fab buttonProps="{{({icon:'share',openType:'share',size:'small'})}}" style="left:30rpx" text="请人帮忙" wx:if="{{!isApp&&approve}}"></t-fab>
+    </view>
+</view>
+<view hidden="{{!loading}}">
+    <view class="loading">正在预签</view>
+</view>
+<view style="height:200rpx"></view>
+
+<wxs module="wxs">
+module.exports.checked = (function(item, checked) {
+  for (var i = 0; i < checked.length; i++) {
+    if (checked[((nt_0 = (i), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))].username == item.username) return (true);
+  };
+  return (false)
+});
+</wxs>

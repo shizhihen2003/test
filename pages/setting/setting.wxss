@@ -1,0 +1,59 @@
+.desc {
+    color: gray;
+    font-size: 24rpx;
+    line-height: 40rpx;
+    margin: 30rpx calc(30rpx + var(--margin) * .5)
+}
+
+.cell-box,.input-box {
+    --td-input-vertical-padding: 28rpx;
+    --td-input-border-left-space: 28rpx;
+    --td-input-placeholder-text-font-size: 26rpx;
+    --td-input-border-right-space: 20rpx;
+    --td-cell-vertical-padding: 28rpx;
+    --td-cell-group-title-font-size: 26rpx;
+    --td-cell-border-right-space: 20rpx;
+    background: #fff;
+    border-radius: var(--radius);
+    margin: var(--margin);
+    overflow: hidden
+}
+
+.popup {
+    -webkit-align-items: center;
+    align-items: center;
+    color: gray;
+    font-size: 28rpx;
+    height: 50vh;
+    -webkit-justify-content: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%
+}
+
+.button-box,.popup {
+    display: -webkit-flex;
+    display: flex
+}
+
+.button-box {
+    gap: 15rpx;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin: 30rpx auto;
+    width: 690rpx
+}
+
+.logo {
+    border-radius: var(--radius);
+    height: 200rpx;
+    margin: 10rpx calc(50vw - 100rpx) 30rpx;
+    width: 200rpx
+}
+
+.help {
+    color: var(--color);
+    font-size: 26rpx;
+    text-align: center;
+    text-decoration: underline
+}

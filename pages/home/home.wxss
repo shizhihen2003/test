@@ -1,0 +1,37 @@
+.swiper {
+    height: 300rpx;
+    margin: var(--margin);
+    overflow: hidden
+}
+
+.grid {
+    --td-grid-item-image-width: 70rpx;
+    --td-grid-item-text-font-size: 26rpx;
+    --td-grid-item-description-font-size: 22rpx;
+    display: block;
+    padding: 0 15rpx
+}
+
+.grid,.official {
+    background: #fff;
+    border-radius: var(--radius);
+    margin: var(--margin);
+    overflow: hidden
+}
+
+.official {
+    height: 80px
+}
+
+.official-image {
+    border-radius: var(--radius);
+    height: 80px;
+    margin: 0 auto;
+    width: 700rpx
+}
+
+.dialog-image {
+    height: 240rpx;
+    margin-bottom: -40rpx;
+    width: 100%
+}

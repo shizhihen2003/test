@@ -1,0 +1,5 @@
+<view bind:touchend="onTouchEnd" bind:touchstart="onTouchStart" catch:touchmove="onTouchMove" class="{{classPrefix}} class {{prefix}}-class" style="{{_._style( [style,customStyle] )}}">
+    <slot></slot>
+</view>
+
+<wxs module="_" src="../../common/utils.wxs"/>

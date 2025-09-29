@@ -1,0 +1,20 @@
+<view class="class {{classPrefix}} {{prefix}}-class" style="{{_._style( [style,customStyle] )}}">
+    <view class="{{classPrefix}}__input-box {{prefix}}-{{focus?'is-focused':'not-focused'}} {{classPrefix}}__input-box--{{center?'center':''}} {{classPrefix}}__input-box--{{shape}} {{prefix}}-class-input-container">
+        <t-icon ariaHidden="{{true}}" class="{{prefix}}-icon {{prefix}}-class-left" name="{{leftIcon}}" wx:if="{{leftIcon}}"></t-icon>
+        <slot name="left-icon" wx:else></slot>
+        <input adjustPosition="{{adjustPosition}}" alwaysEmbed="{{alwaysEmbed}}" bind:blur="onBlur" bind:confirm="onConfirm" bind:focus="onFocus" bind:input="onInput" class="{{prefix}}-input__keyword {{prefix}}-class-input {{disabled?prefix+'-input--disabled':''}}" confirmHold="{{confirmHold}}" confirmType="{{confirmType}}" cursor="{{cursor}}" cursorSpacing="{{cursorSpacing}}" disabled="{{disabled||readonly}}" focus="{{focus}}" holdKeyboard="{{holdKeyboard}}" maxlength="{{maxlength}}" name="input" placeholder="{{placeholder}}" placeholderClass="{{placeholderClass}} {{classPrefix}}__placeholder {{classPrefix}}__placeholder--{{center?'center':'normal'}}" placeholderStyle="{{placeholderStyle}}" selectionEnd="{{selectionEnd}}" selectionStart="{{selectionStart}}" type="{{type}}" value="{{value}}"></input>
+        <view ariaLabel="清除" ariaRole="button" catch:tap="handleClear" class="{{classPrefix}}__clear hotspot-expanded {{prefix}}-class-clear" wx:if="{{value!==''&&clearable&&showClearIcon}}">
+            <t-icon color="inherit" name="close-circle-filled" size="inherit"></t-icon>
+        </view>
+    </view>
+    <view ariaRole="button" catch:tap="onActionClick" class="{{classPrefix}}__search-action {{prefix}}-class-action" wx:if="{{action}}">{{action}}</view>
+    <slot name="action" wx:else></slot>
+</view>
+<view ariaRole="listbox" class="{{classPrefix}}__result-list" wx:if="{{isShowResultList&&!isSelected}}">
+    <t-cell hover ariaRole="option" bind:tap="onSelectResultItem" class="{{classPrefix}}__result-item" data-index="{{index}}" wx:for="{{resultList}}" wx:key="index">
+        <rich-text nodes="{{_this.highLight(item,value)}}" slot="title"></rich-text>
+    </t-cell>
+</view>
+
+<wxs module="_" src="../common/utils.wxs"/>
+<wxs module="_this" src="search.wxs"/>

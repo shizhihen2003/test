@@ -1,0 +1,182 @@
+page {
+    background: #fff
+}
+
+.container {
+    margin: calc(var(--margin) * .5);
+    width: calc(750rpx - var(--margin))
+}
+
+.info {
+    color: var(--color);
+    font-size: 26rpx;
+    text-align: center;
+    text-decoration: underline
+}
+
+.item {
+    border-radius: var(--radius);
+    display: -webkit-flex;
+    display: flex;
+    padding: 25rpx calc(var(--margin) * .5)
+}
+
+.item:active {
+    background: #f0f0f0
+}
+
+.item-avatar {
+    background: #c7c7c7;
+    border-radius: 50%
+}
+
+.item-avatar,.item-avatar-add {
+    height: 80rpx;
+    width: 80rpx
+}
+
+.item-info {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    height: 70rpx;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin-left: 30rpx;
+    padding: 5rpx 0;
+    position: relative;
+    width: 600rpx
+}
+
+.item-logout {
+    border-radius: var(--margin);
+    height: 40rpx;
+    opacity: .6;
+    padding: 20rpx;
+    position: absolute;
+    right: 0rpx;
+    width: 40rpx
+}
+
+.item-logout:active {
+    background: #c7c7c7
+}
+
+.item-name {
+    font-size: 30rpx;
+    font-weight: 600;
+    height: 30rpx;
+    line-height: 30rpx
+}
+
+.active-item-name {
+    background: var(--color);
+    border-radius: 999rpx;
+    color: #fff;
+    font-size: 20rpx;
+    font-weight: 400;
+    height: 30rpx;
+    margin-right: 15rpx;
+    padding: 5rpx 18rpx;
+    position: relative;
+    top: -5rpx
+}
+
+.item-desc {
+    color: gray;
+    font-size: 24rpx
+}
+
+.login-title {
+    font-size: 36rpx;
+    font-weight: 600rpx;
+    margin: 50rpx calc(30rpx + var(--margin) * .5) 15rpx
+}
+
+.login-desc {
+    color: gray;
+    font-size: 24rpx;
+    margin: 15rpx calc(30rpx + var(--margin) * .5)
+}
+
+.input-container {
+    -webkit-align-items: flex-start;
+    align-items: flex-start;
+    -webkit-align-items: center;
+    align-items: center;
+    background: #f6f6f6;
+    border-radius: var(--radius);
+    box-sizing: border-box;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: row;
+    flex-direction: row;
+    font-size: 28rpx;
+    gap: 16px;
+    height: 80rpx;
+    margin: 25rpx calc(20rpx + var(--margin) * .5);
+    padding: 25rpx;
+    position: relative
+}
+
+.input-icon {
+    height: 40rpx;
+    width: 40rpx
+}
+
+.input-value {
+    width: 600rpx
+}
+
+.sms-input-value {
+    width: 350rpx
+}
+
+.back-button,.login-button {
+    background: var(--color);
+    border-radius: var(--radius);
+    color: #fff;
+    display: block;
+    font-size: 36rpx;
+    height: 80rpx;
+    line-height: 80rpx;
+    margin: 25rpx calc(20rpx + var(--margin) * .5);
+    text-align: center
+}
+
+.toRegister,.toSms {
+    color: #535353;
+    font-size: 24rpx;
+    height: 40rpx;
+    line-height: 40rpx;
+    text-align: center;
+    text-decoration: underline
+}
+
+.back-button {
+    background: gray
+}
+
+.agree-icon {
+    display: inline-block;
+    height: 40rpx;
+    width: 40rpx
+}
+
+.privacy {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 24rpx;
+    height: 40rpx;
+    -webkit-justify-content: center;
+    justify-content: center;
+    line-height: 40rpx;
+    text-align: center
+}
+
+.blue-text,.send-sms {
+    color: var(--color)
+}

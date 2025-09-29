@@ -1,0 +1,22 @@
+.container {
+    --td-cell-line-height: 36rpx;
+    --td-cell-vertical-padding: 15rpx;
+    --td-cell-note-color: #474747;
+    --td-cell-title-font-size: 30rpx;
+    --td-cell-note-font-size: 28rpx;
+    --td-cell-border-right-space: 20rpx;
+    --td-cell-description-font-size: 22rpx;
+    --td-cell-description-color: #919191;
+    --td-cell-description-line-height: 36rpx;
+    --td-cell-border-color: #fff;
+    --td-avatar-text-medium-font-size: 24rpx;
+    background: #fff;
+    border-radius: var(--radius);
+    margin: var(--margin);
+    overflow: hidden
+}
+
+.name {
+    --td-cell-title-color: var(--td-brand-color-6);
+    --td-cell-vertical-padding: 24rpx 15rpx 15rpx
+}

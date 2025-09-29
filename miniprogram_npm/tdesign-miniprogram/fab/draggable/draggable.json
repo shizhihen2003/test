@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "ad": "miniprogram_npm/tdesign-miniprogram/fab/draggable/components/ad/ad",
+    "no-data": "miniprogram_npm/tdesign-miniprogram/fab/draggable/components/no-data/no-data",
+    "subscribe": "miniprogram_npm/tdesign-miniprogram/fab/draggable/components/subscribe/subscribe",
+    "watermark": "miniprogram_npm/tdesign-miniprogram/fab/draggable/components/watermark/watermark"
+  }
+}

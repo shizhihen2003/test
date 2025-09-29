@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "t-button": "miniprogram_npm/tdesign-miniprogram/button/button",
+    "ad": "pages/share/components/ad/ad",
+    "no-data": "pages/share/components/no-data/no-data",
+    "subscribe": "pages/share/components/subscribe/subscribe",
+    "watermark": "pages/share/components/watermark/watermark"
+  }
+}

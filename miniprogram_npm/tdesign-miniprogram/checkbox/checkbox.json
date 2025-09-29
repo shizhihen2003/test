@@ -1,0 +1,11 @@
+{
+  "component": true,
+  "styleIsolation": "apply-shared",
+  "usingComponents": {
+    "t-icon": "miniprogram_npm/tdesign-miniprogram/icon/icon",
+    "ad": "miniprogram_npm/tdesign-miniprogram/checkbox/components/ad/ad",
+    "no-data": "miniprogram_npm/tdesign-miniprogram/checkbox/components/no-data/no-data",
+    "subscribe": "miniprogram_npm/tdesign-miniprogram/checkbox/components/subscribe/subscribe",
+    "watermark": "miniprogram_npm/tdesign-miniprogram/checkbox/components/watermark/watermark"
+  }
+}

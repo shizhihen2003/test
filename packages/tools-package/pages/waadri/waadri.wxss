@@ -1,0 +1,114 @@
+.analysis-container,.container,.question-container {
+    padding: var(--margin)
+}
+
+.analysis-container,.container,.input-box,.question-container {
+    background: #fff;
+    border-radius: var(--radius);
+    margin: 20rpx var(--margin)
+}
+
+.input-box {
+    --td-input-vertical-padding: 20rpx 32rpx;
+    --td-input-placeholder-text-font-size: 28rpx;
+    overflow: hidden;
+    padding: 0
+}
+
+.analysis,.question {
+    color: #363636;
+    font-size: 26rpx;
+    line-height: 40rpx
+}
+
+.color-font {
+    color: var(--color)
+}
+
+.title {
+    -webkit-align-items: center;
+    align-items: center;
+    color: #000;
+    display: -webkit-flex;
+    display: flex;
+    font-size: 30rpx;
+    font-weight: 600;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin-bottom: 15rpx
+}
+
+.desc {
+    color: gray;
+    font-size: 24rpx;
+    margin: 10rpx 0
+}
+
+.black {
+    color: #5a5a5a;
+    font-weight: 600
+}
+
+.option {
+    background: #fff;
+    border-radius: var(--radius);
+    display: -webkit-flex;
+    display: flex;
+    font-weight: 500;
+    line-height: 40rpx;
+    margin: 20rpx var(--margin);
+    padding: 10rpx 20rpx;
+    position: relative;
+    text-align: left
+}
+
+.option-active {
+    background: #418aff;
+    color: #fff
+}
+
+.option-right {
+    background: #08bb5e;
+    color: #fff
+}
+
+.option-fail {
+    background: #ff2020;
+    color: #fff
+}
+
+.option-index {
+    font-size: 30rpx;
+    margin-right: 20rpx
+}
+
+.option-value {
+    font-size: 24rpx;
+    opacity: .85;
+    word-break: break-all
+}
+
+wx-button::after {
+    border: none
+}
+
+.button-box {
+    --td-button-large-icon-font-size: 34rpx;
+    display: -webkit-flex;
+    display: flex;
+    gap: 20rpx;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin: var(--margin);
+    overflow: hidden
+}
+
+.button-box,.dialog-input {
+    border-radius: var(--radius)
+}
+
+.dialog-input {
+    --td-input-bg-color: #f3f3f3;
+    --td-input-vertical-padding: 20rpx;
+    margin: 30rpx 0 0
+}

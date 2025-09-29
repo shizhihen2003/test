@@ -1,0 +1,22 @@
+<view class="desc">
+    <view>🎗️ 文档</view>
+</view>
+<view class="cell-box">
+    <t-cell arrow hover bind:click="doc" description="点击复制文档链接，请在浏览器中打开。阅读使用教程、了解如何自建小程序！" title="官方文档" wx:if="{{!isApp}}"></t-cell>
+    <t-cell arrow hover bind:click="doc" description="点击前往，阅读使用教程、了解如何自建小程序！" title="官方文档" wx:if="{{isApp}}"></t-cell>
+    <t-cell arrow hover bind:click="official" description="关注公众号，阅读图文教程、了解如何自建小程序！" title="微信公众号"></t-cell>
+    <t-cell arrow hover bind:click="bilibili" description="前往 Bilibili，观看视频教程！" title="B 站教程" wx:if="{{!isApp&&config.bilibili}}"></t-cell>
+</view>
+<view class="desc">
+    <view>🎉 客服</view>
+</view>
+<view class="cell-box">
+    <t-cell arrow hover bind:click="guild" description="【推荐】一键打开社群，更高效地解决问题、沟通交流！" title="腾讯频道" wx:if="{{!isApp}}"></t-cell>
+    <t-cell arrow hover bind:click="guild" description="【推荐】微信扫码，加入社群！" title="腾讯频道" wx:if="{{isApp}}"></t-cell>
+    <t-cell arrow hover bind:click="group" description="复制 QQ 群号，更推荐腾讯频道哦~" title="QQ 群"></t-cell>
+</view>
+<t-dialog bind:close="closeContact" cancelBtn="取消" confirmBtn="{{({content:'确认',openType:'contact',variant:'base'})}}" title="确认联系客服吗？" visible="{{contact}}"></t-dialog>
+<t-dialog bind:confirm="closeImage" confirmBtn="{{({content:'知道了',variant:'base'})}}" content="" visible="{{image}}">
+    <image class="image" mode="aspectFit" showMenuByLongpress="true" slot="top" src="{{image}}" wx:if="{{image}}"></image>
+</t-dialog>
+<view style="height:200rpx"></view>

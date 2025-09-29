@@ -1,0 +1,14 @@
+{
+  "usingComponents": {
+    "t-button": "miniprogram_npm/tdesign-miniprogram/button/button",
+    "t-switch": "miniprogram_npm/tdesign-miniprogram/switch/switch",
+    "t-cell": "miniprogram_npm/tdesign-miniprogram/cell/cell",
+    "t-popup": "miniprogram_npm/tdesign-miniprogram/popup/popup",
+    "ad": "pages/setting/components/ad/ad",
+    "no-data": "pages/setting/components/no-data/no-data",
+    "subscribe": "pages/setting/components/subscribe/subscribe",
+    "watermark": "pages/setting/components/watermark/watermark"
+  },
+  "navigationStyle": "default",
+  "navigationBarTitleText": "全局设置"
+}

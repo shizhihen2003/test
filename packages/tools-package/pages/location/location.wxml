@@ -1,0 +1,23 @@
+<map class="map" latitude="{{gcj02.latitude}}" longitude="{{gcj02.longitude}}" markers="{{[marker]}}" wx:if="{{gcj02.longitude||gcj02.latitude}}"></map>
+<view class="item" wx:if="{{wgs84.longitude||wgs84.latitude}}">
+    <view class="item-title">WGS84 坐标系</view>
+    <view class="item-value">经度：{{wgs84.longitude}}</view>
+    <view class="item-value">经度：{{wgs84.latitude}}</view>
+    <view bind:tap="copy" class="item-copy" data-content="{{wgs84.longitude}},{{wgs84.latitude}}">复制</view>
+</view>
+<view class="item" wx:if="{{gcj02.longitude||gcj02.latitude}}">
+    <view class="item-title">GCJ-02 坐标系</view>
+    <view class="item-value">经度：{{gcj02.longitude}}</view>
+    <view class="item-value">经度：{{gcj02.latitude}}</view>
+    <view bind:tap="copy" class="item-copy" data-content="{{gcj02.longitude}},{{gcj02.latitude}}">复制</view>
+</view>
+<view class="item" wx:if="{{bd09ll.longitude||bd09ll.latitude}}">
+    <view class="item-title">BD-09 坐标系</view>
+    <view class="item-value">经度：{{bd09ll.longitude}}</view>
+    <view class="item-value">经度：{{bd09ll.latitude}}</view>
+    <view bind:tap="copy" class="item-copy" data-content="{{bd09ll.longitude}},{{bd09ll.latitude}}">复制</view>
+</view>
+<view class="button-box">
+    <t-button block bind:tap="chooseLocation" size="large" theme="primary">地图选点</t-button>
+    <t-button block bind:tap="getLocation" size="large" theme="primary">获取定位</t-button>
+</view>

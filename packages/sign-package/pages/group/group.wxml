@@ -1,0 +1,92 @@
+<watermark text="{{watermark}}"></watermark>
+<ad aid="{{adId}}" margin="10rpx 30rpx"></ad>
+<view wx:if="{{info.id}}">
+    <view class="container">
+        <view class="title">{{types[info.otherId||1-info.ifPhoto]}}（群聊）</view>
+        <view class="item">
+            <view class="item-label">学习ID</view>
+            <view class="item-value">{{info.id}}</view>
+        </view>
+        <view class="item">
+            <view class="item-label">截止时间</view>
+            <view class="item-value">{{util.padZero(info.endtime.month+1)}}-{{util.padZero(info.endtime.date)}} {{util.padZero(info.endtime.hours)}}:{{util.padZero(info.endtime.minutes)}}:{{util.padZero(info.endtime.seconds)}}</view>
+        </view>
+        <view class="item">
+            <view class="item-label">学习结果</view>
+            <view class="item-value">
+                <text>{{result}}</text>
+            </view>
+        </view>
+    </view>
+    <view class="container" wx:if="{{accounts.length>1&&vip}}">
+        <view class="title">学习账号</view>
+        <scroll-view enableFlex class="scroll-view" scrollX="true" style="height:140rpx">
+            <view bind:tap="check" class="account-item {{wxs.checked(item,checked)?'active':''}}" data-item="{{item}}" wx:for="{{accounts}}" wx:key="index">
+                <image class="account-avatar" mode="aspectFill" src="https://photo.chaoxing.com/p/{{item.puid}}_80"></image>
+                <view class="account-name">{{item.name}}</view>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="container" wx:if="{{info.otherId==0||info.otherId==1}}">
+        <view class="image-box" wx:if="{{info.ifPhoto}}">
+            <t-upload bind:add="handleAdd" bind:remove="handleRemove" files="{{fileList}}" gridConfig="{{({width:110,height:110,column:5})}}" max="{{checked.length}}" mediaType="{{['image']}}" source="media"></t-upload>
+        </view>
+        <scroll-view enableFlex class="scroll-view" scrollX="true" style="height:72rpx" wx:if="{{objectIds.length&&info.ifPhoto}}">
+            <view bind:tap="commonPhoto" class="common-item" data-item="{{item}}" wx:if="{{!index||vip}}" wx:for="{{objectIds}}" wx:key="index">
+                <text>{{item.tag}}</text>
+            </view>
+        </scroll-view>
+        <view class="button-box">
+            <t-button block bind:tap="signin" theme="primary">立即学习</t-button>
+        </view>
+    </view>
+    <view class="container" wx:if="{{info.otherId==2}}">
+        <view class="button-box">
+            <t-button block bind:tap="signin" theme="primary">一键学习</t-button>
+        </view>
+    </view>
+    <view class="container" wx:if="{{info.otherId==3}}">
+        <view class="sign-desc">
+            <text space="emsp">提示：群聊签到不支持显示手势</text>
+        </view>
+        <view class="button-box">
+            <t-button block bind:tap="signin" theme="primary">一键学习</t-button>
+        </view>
+    </view>
+    <view class="container" wx:if="{{info.otherId==4}}">
+        <view class="input-box">
+            <t-input bind:change="input" data-input="location.latitude" label="纬度" placeholder="点击下方地图选点" type="digit" value="{{location.latitude}}"></t-input>
+            <t-input bind:change="input" data-input="location.longitude" label="经度" placeholder="点击下方地图选点" type="digit" value="{{location.longitude}}"></t-input>
+            <t-input bind:change="input" data-input="location.address" label="位置" placeholder="教师端可见，留空时不上传位置" value="{{location.address}}"></t-input>
+        </view>
+        <scroll-view enableFlex class="scroll-view" scrollX="true" style="height:72rpx" wx:if="{{locations.length}}">
+            <view bind:tap="commonLocation" class="common-item" data-item="{{item}}" wx:if="{{!index||vip}}" wx:for="{{locations}}" wx:key="index">
+                <text>{{item.tag}}</text>
+            </view>
+        </scroll-view>
+        <view class="button-box">
+            <t-button block bind:tap="toVIP" theme="light" wx:if="{{!vip}}">了解会员</t-button>
+            <t-button block bind:tap="auto" disabled="{{autoGetCD}}" theme="light" wx:if="{{vip}}">借用位置 {{autoGetCD?autoGetCD+'s':''}}</t-button>
+            <t-button block bind:tap="chooseLocation" theme="light">地图选点</t-button>
+            <t-button block bind:tap="signin" theme="primary">立即学习</t-button>
+        </view>
+    </view>
+</view>
+<view style="height:200rpx"></view>
+
+<wxs module="util">
+module.exports = ({
+  padZero: (function(num) {
+    if (num < 10) return ("0" + num);;
+    return (num)
+  }),
+});
+</wxs>
+<wxs module="wxs">
+module.exports.checked = (function(item, checked) {
+  for (var i = 0; i < checked.length; i++) {
+    if (checked[((nt_0 = (i), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))].username == item.username) return (true);
+  };
+  return (false)
+});
+</wxs>

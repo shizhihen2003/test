@@ -1,0 +1,12 @@
+{
+  "navigationBarBackgroundColor": "#000000",
+  "navigationBarTitleText": "计算器",
+  "navigationStyle": "default",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "ad": "packages/tools-package/pages/calc/components/ad/ad",
+    "no-data": "packages/tools-package/pages/calc/components/no-data/no-data",
+    "subscribe": "packages/tools-package/pages/calc/components/subscribe/subscribe",
+    "watermark": "packages/tools-package/pages/calc/components/watermark/watermark"
+  }
+}

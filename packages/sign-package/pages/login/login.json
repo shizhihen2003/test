@@ -1,0 +1,10 @@
+{
+  "usingComponents": {
+    "ad": "packages/sign-package/pages/login/components/ad/ad",
+    "no-data": "packages/sign-package/pages/login/components/no-data/no-data",
+    "subscribe": "packages/sign-package/pages/login/components/subscribe/subscribe",
+    "watermark": "packages/sign-package/pages/login/components/watermark/watermark"
+  },
+  "navigationStyle": "default",
+  "navigationBarTitleText": "账号管理"
+}

@@ -1,0 +1,12 @@
+.ad-box {
+    background: #e4e4e4;
+    border-radius: var(--radius,25rpx);
+    min-height: 300rpx;
+    overflow: hidden
+}
+
+.text {
+    line-height: 80rpx;
+    margin: 120rpx 0;
+    text-align: center
+}

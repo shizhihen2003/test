@@ -1,0 +1,13 @@
+{
+  "usingComponents": {
+    "t-button": "miniprogram_npm/tdesign-miniprogram/button/button",
+    "t-input": "miniprogram_npm/tdesign-miniprogram/input/input",
+    "t-dialog": "miniprogram_npm/tdesign-miniprogram/dialog/dialog",
+    "ad": "packages/tools-package/pages/question/components/ad/ad",
+    "no-data": "packages/tools-package/pages/question/components/no-data/no-data",
+    "subscribe": "packages/tools-package/pages/question/components/subscribe/subscribe",
+    "watermark": "packages/tools-package/pages/question/components/watermark/watermark"
+  },
+  "navigationStyle": "default",
+  "navigationBarTitleText": "在线答题"
+}

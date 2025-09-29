@@ -1,0 +1,11 @@
+<view ariaDescribedby="{{descriptionID}}" ariaLabelledby="{{labelID}}" ariaRole="{{ariaRole||'option'}}" class="{{_this.getBadgeOuterClass( {shape:shape} )}} class {{prefix}}-class" style="{{_._style( [style,customStyle] )}}">
+    <view ariaHidden="true" class="{{classPrefix}}__content {{prefix}}-class-content" id="{{labelID}}">
+        <slot class="{{classPrefix}}__content-slot" wx:if="{{!content}}"></slot>
+        <text class="{{classPrefix}}__content-text" wx:else>{{content}}</text>
+    </view>
+    <view ariaHidden="true" ariaLabel="{{ariaLabel||_.getBadgeAriaLabel( {dot:dot,count:count,maxCount:maxCount} )}}" class="{{_this.getBadgeInnerClass( {dot:dot,size:size,shape:shape,count:count} )}} {{prefix}}-has-count {{prefix}}-class-count" id="{{descriptionID}}" style="{{_._style( [ _this.getBadgeStyles( {color:color,offset:offset} ) ] )}}" wx:if="{{_this.isShowBadge( {dot:dot,count:count,showZero:showZero} )}}">{{_this.getBadgeValue( {dot:dot,count:count,maxCount:maxCount} )}}</view>
+    <slot name="count"></slot>
+</view>
+
+<wxs module="_this" src="badge.wxs"/>
+<wxs module="_" src="../common/utils.wxs"/>

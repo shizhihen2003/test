@@ -1,0 +1,52 @@
+.radio-box {
+    --td-radio-vertical-padding: 20rpx;
+    --td-radio-icon-size: 28rpx;
+    --td-radio-content-font-size: 18rpx;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    padding: var(--margin)
+}
+
+.input-box,.radio-box {
+    background: #fff;
+    border-radius: var(--radius);
+    margin: var(--margin)
+}
+
+.input-box {
+    --td-input-vertical-padding: 28rpx;
+    --td-input-border-left-space: 28rpx;
+    --td-input-border-right-space: 20rpx;
+    overflow: hidden
+}
+
+.bottom {
+    background: #fff;
+    border-radius: var(--radius);
+    bottom: 0rpx;
+    box-shadow: 5px 5px 10px rgba(0,0,0,.3);
+    padding: 40rpx 50rpx 150rpx;
+    position: fixed;
+    width: 650rpx;
+    z-index: 99
+}
+
+.desc {
+    color: gray;
+    font-size: 26rpx;
+    margin: 30rpx;
+    text-align: center
+}
+
+.button-box {
+    --td-button-large-icon-font-size: 34rpx;
+    display: -webkit-flex;
+    display: flex;
+    gap: 20rpx;
+    -webkit-justify-content: space-between;
+    justify-content: space-between
+}

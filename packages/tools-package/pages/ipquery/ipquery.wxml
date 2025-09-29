@@ -1,0 +1,19 @@
+<view class="info">查询结果仅供参考，请勿用于非法用途</view>
+<view class="search">
+    <t-search bind:change="input" bind:submit="query" data-input="ip" placeholder="输入 IP 地址" shape="round"></t-search>
+</view>
+<view class="container" wx:if="{{info&&info.ipinfo.text}}">
+    <view class="title">归属地信息</view>
+    <view class="item">
+        <view class="item-label">IP 地址</view>
+        <view class="item-value">{{info.ipinfo.text}}</view>
+    </view>
+    <view class="item">
+        <view class="item-label">地区</view>
+        <view class="item-value">{{info.ipdata.info1}} {{info.ipdata.info2}} {{info.ipdata.info3}}</view>
+    </view>
+    <view class="item">
+        <view class="item-label">运营商</view>
+        <view class="item-value">{{info.ipdata.isp}}</view>
+    </view>
+</view>

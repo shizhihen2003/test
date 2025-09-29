@@ -1,0 +1,17 @@
+<view class="class {{classPrefix}} {{classPrefix}}--{{placement}} {{prefix}}-class" style="{{_._style( [style,customStyle] )}}">
+    <view ariaDisabled="{{ultimateDisabled}}" ariaExpanded="{{expanded}}" ariaRole="button" bind:tap="onClick" class="{{classPrefix}}__title">
+        <t-cell bordered="{{false}}" leftIcon="{{headerLeftIcon}}" note="{{headerRightContent}}" rightIcon="{{ultimateExpandIcon?expanded?'chevron-up':'chevron-down':''}}" tClass="{{_.cls( classPrefix+'__header',[ placement,['expanded',expanded] ] )}} {{prefix}}-class-header" tClassHover="class-header-hover" tClassNote="class-note {{ultimateDisabled?'class-note--disabled':''}}" tClassRightIcon="class-right-icon {{classPrefix}}__arrow--{{placement}} {{ultimateDisabled?'class-right-icon--disabled':''}}" tClassTitle="class-title {{ultimateDisabled?'class-title--disabled':''}}" title="{{header}}">
+            <slot name="header-left-icon" slot="left-icon"></slot>
+            <slot name="header" slot="title"></slot>
+            <slot name="header-right-content" slot="note"></slot>
+            <slot name="expand-icon" slot="right-icon"></slot>
+        </t-cell>
+    </view>
+    <view animation="{{animation}}" ariaHidden="{{expanded?'':true}}" class="{{classPrefix}}__wrapper">
+        <view class="{{_.cls( classPrefix+'__content',[ ['disabled',ultimateDisabled],['expanded',expanded],placement ] )}} {{prefix}}-class-content">{{content}}<slot></slot>
+            <slot name="content"></slot>
+        </view>
+    </view>
+</view>
+
+<wxs module="_" src="../common/utils.wxs"/>

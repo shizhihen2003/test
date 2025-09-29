@@ -1,0 +1,17 @@
+{
+  "usingComponents": {
+    "t-cell": "miniprogram_npm/tdesign-miniprogram/cell/cell",
+    "t-switch": "miniprogram_npm/tdesign-miniprogram/switch/switch",
+    "t-cell-group": "miniprogram_npm/tdesign-miniprogram/cell-group/cell-group",
+    "t-input": "miniprogram_npm/tdesign-miniprogram/input/input",
+    "t-radio": "miniprogram_npm/tdesign-miniprogram/radio/radio",
+    "t-dialog": "miniprogram_npm/tdesign-miniprogram/dialog/dialog",
+    "t-radio-group": "miniprogram_npm/tdesign-miniprogram/radio-group/radio-group",
+    "ad": "packages/sign-package/pages/setting/components/ad/ad",
+    "no-data": "packages/sign-package/pages/setting/components/no-data/no-data",
+    "subscribe": "packages/sign-package/pages/setting/components/subscribe/subscribe",
+    "watermark": "packages/sign-package/pages/setting/components/watermark/watermark"
+  },
+  "navigationStyle": "default",
+  "navigationBarTitleText": "系统设置"
+}

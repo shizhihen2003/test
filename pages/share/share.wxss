@@ -1,0 +1,45 @@
+.title {
+    font-size: 36rpx
+}
+
+.info,.title {
+    margin: 40rpx 0;
+    text-align: center
+}
+
+.info {
+    color: gray;
+    font-size: 28rpx
+}
+
+.button-box {
+    --td-button-large-icon-font-size: 34rpx;
+    display: -webkit-flex;
+    display: flex;
+    gap: 20rpx;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin: 30rpx auto;
+    width: 690rpx
+}
+
+.desc {
+    background: #fff;
+    border-radius: 25rpx;
+    color: gray;
+    font-size: 24rpx;
+    line-height: 32rpx;
+    margin: 30rpx;
+    padding: 25rpx
+}
+
+.center {
+    color: #000;
+    font-weight: 600;
+    margin-bottom: 10rpx;
+    text-align: center
+}
+
+.desc-text {
+    margin: 12rpx 0
+}

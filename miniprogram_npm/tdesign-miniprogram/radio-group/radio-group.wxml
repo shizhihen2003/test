@@ -1,0 +1,6 @@
+<view ariaRole="radiogroup" class="{{classPrefix}} class {{prefix}}-class" style="{{_._style( [style,customStyle] )}}">
+    <slot></slot>
+    <t-radio allowUncheck="{{item.allowUncheck||allowUncheck}}" bind:change="handleRadioChange" block="{{item.block||true}}" borderless="{{borderless}}" checked="{{item.checked||false}}" class="{{prefix}}-radio-option" content="{{item.content||''}}" contentDisabled="{{item.contentDisabled||false}}" data-allow-uncheck="{{item.allowUncheck||allowUncheck}}" data-index="{{index}}" data-value="{{item.value}}" disabled="{{item.disabled||false}}" icon="{{item.icon||icon}}" label="{{item.label||''}}" maxContentRow="{{item.maxContentRow||5}}" maxLabelRow="{{item.maxLabelRow||3}}" name="{{item.name||''}}" placement="{{item.placement||placement}}" readonly="{{item.readonly||false}}" value="{{item.value}}" wx:for="{{radioOptions}}" wx:key="value"></t-radio>
+</view>
+
+<wxs module="_" src="../common/utils.wxs"/>

@@ -1,0 +1,68 @@
+<view class="{{classPrefix}} class {{prefix}}-class" style="{{_._style( [style,customStyle] )}}">
+    <t-grid align="center" border="{{false}}" column="{{column}}" gutter="{{gutter}}" style="{{draggable?'overflow: visible':''}}">
+        <block wx:if="{{!dragLayout}}">
+            <t-grid-item ariaRole="presentation" tClass="{{classPrefix}}__grid {{classPrefix}}__grid-file" tClassContent="{{classPrefix}}__grid-content" wx:for="{{customFiles}}" wx:for-item="file" wx:key="url">
+                <view ariaLabel="{{ariaLabel||_this.getWrapperAriaLabel(file)}}" ariaRole="{{ariaRole||_this.getWrapperAriaRole(file)}}" class="{{classPrefix}}__wrapper {{disabled?classPrefix+'__wrapper--disabled':''}}" style="{{gridItemStyle}}">
+                    <t-image bind:tap="onPreview" data-file="{{file}}" data-index="{{index}}" error="{{imageProps&&imageProps.error||'default'}}" lazy="{{imageProps&&imageProps.lazy||false}}" loading="{{imageProps&&imageProps.loading||'default'}}" mode="{{imageProps&&imageProps.mode||'aspectFill'}}" shape="{{imageProps&&imageProps.shape||'round'}}" showMenuByLongpress="{{imageProps&&imageProps.showMenuByLongpress||false}}" src="{{file.thumb||file.url}}" style="{{imageProps&&imageProps.style||''}}" tClass="{{classPrefix}}__thumbnail" webp="{{imageProps&&imageProps.webp||false}}" wx:if="{{file.type!=='video'}}"></t-image>
+                    <video controls autoplay="{{false}}" bind:tap="onPreview" class="{{classPrefix}}__thumbnail" data-file="{{file}}" data-index="{{index}}" objectFit="contain" poster="{{file.thumb}}" src="{{file.url}}" wx:if="{{file.type==='video'}}"></video>
+                    <view bind:tap="onFileClick" class="{{classPrefix}}__progress-mask" data-file="{{file}}" data-index="{{index}}" wx:if="{{file.status&&file.status!='done'}}">
+                        <block wx:if="{{file.status=='loading'}}">
+                            <t-icon ariaHidden name="loading" size="48rpx" tClass="{{classPrefix}}__progress-loading"></t-icon>
+                            <view class="{{classPrefix}}__progress-text">{{file.percent?file.percent+'%':'上传中...'}}</view>
+                        </block>
+                        <t-icon ariaHidden name="{{file.status=='reload'?'refresh':'close-circle'}}" size="48rpx" wx:else></t-icon>
+                        <view class="{{classPrefix}}__progress-text" wx:if="{{file.status=='reload'||file.status=='failed'}}">{{file.status=='reload'?'重新上传':'上传失败'}}</view>
+                    </view>
+                    <view ariaLabel="删除" ariaRole="button" bindtap="onDelete" class="{{classPrefix}}__close-btn hotspot-expanded" data-index="{{index}}" wx:if="{{_.isBoolean(file.removeBtn)?file.removeBtn:removeBtn}}">
+                        <t-icon color="#fff" name="close" size="32rpx"></t-icon>
+                    </view>
+                </view>
+            </t-grid-item>
+            <t-grid-item ariaLabel="上传" bindclick="onAddTap" tClass="{{classPrefix}}__grid" tClassContent="{{classPrefix}}__grid-content" wx:if="{{addBtn&&customLimit>0}}">
+                <view class="{{classPrefix}}__wrapper" style="{{gridItemStyle}}">
+                    <slot name="add-content"></slot>
+                    <block wx:if="{{addContent}}">{{addContent}}</block>
+                    <view class="{{classPrefix}}__add-icon {{disabled?classPrefix+'__add-icon--disabled':''}}" wx:else>
+                        <t-icon name="add"></t-icon>
+                    </view>
+                </view>
+            </t-grid-item>
+        </block>
+        <view change:dragBaseData="{{handler.baseDataObserver}}" change:list="{{handler.listObserver}}" class="{{classPrefix}}__drag" dragBaseData="{{dragBaseData}}" list="{{dragList}}" style="{{dragWrapStyle}};" wx:else>
+            <view bind:longpress="{{handler.longPress}}" catch:touchend="{{dragging?handler.touchEnd:''}}" catch:touchmove="{{dragging?handler.touchMove:''}}" class="{{classPrefix}}__drag-item" data-index="{{index}}" style="width:{{100/column}}%;--td-upload-drag-transition-duration:{{transition.duration}}ms;--td-upload-drag-transition-timing-function:{{transition.timingFunction}}" wx:for="{{customFiles}}" wx:for-item="file" wx:key="url">
+                <t-grid-item ariaRole="presentation" style="width:100%" tClass="{{classPrefix}}__grid {{classPrefix}}__grid-file" tClassContent="{{classPrefix}}__grid-content">
+                    <view ariaLabel="{{ariaLabel||_this.getWrapperAriaLabel(file)}}" ariaRole="{{ariaRole||_this.getWrapperAriaRole(file)}}" class="{{classPrefix}}__wrapper {{disabled?classPrefix+'__wrapper--disabled':''}}" style="{{gridItemStyle}};">
+                        <t-image bind:tap="onPreview" data-file="{{file}}" data-index="{{index}}" error="{{imageProps&&imageProps.error||'default'}}" lazy="{{imageProps&&imageProps.lazy||false}}" loading="{{imageProps&&imageProps.loading||'default'}}" mode="{{imageProps&&imageProps.mode||'aspectFill'}}" shape="{{imageProps&&imageProps.shape||'round'}}" showMenuByLongpress="{{imageProps&&imageProps.showMenuByLongpress||false}}" src="{{file.thumb||file.url}}" style="{{imageProps&&imageProps.style||''}}" tClass="{{classPrefix}}__thumbnail" webp="{{imageProps&&imageProps.webp||false}}" wx:if="{{file.type!=='video'}}"></t-image>
+                        <video controls autoplay="{{false}}" bind:tap="onPreview" class="{{classPrefix}}__thumbnail" data-file="{{file}}" data-index="{{index}}" objectFit="contain" poster="{{file.thumb}}" src="{{file.url}}" wx:if="{{file.type==='video'}}"></video>
+                        <view bind:tap="onFileClick" class="{{classPrefix}}__progress-mask" data-file="{{file}}" data-index="{{index}}" wx:if="{{file.status&&file.status!='done'}}">
+                            <block wx:if="{{file.status=='loading'}}">
+                                <t-icon ariaHidden name="loading" size="48rpx" tClass="{{classPrefix}}__progress-loading"></t-icon>
+                                <view class="{{classPrefix}}__progress-text">{{file.percent?file.percent+'%':'上传中...'}}</view>
+                            </block>
+                            <t-icon ariaHidden name="{{file.status=='reload'?'refresh':'close-circle'}}" size="48rpx" wx:else></t-icon>
+                            <view class="{{classPrefix}}__progress-text" wx:if="{{file.status=='reload'||file.status=='failed'}}">{{file.status=='reload'?'重新上传':'上传失败'}}</view>
+                        </view>
+                        <view ariaLabel="删除" ariaRole="button" bindtap="onDelete" class="{{classPrefix}}__close-btn hotspot-expanded" data-index="{{index}}" data-url="{{file.url}}" wx:if="{{_.isBoolean(file.removeBtn)?file.removeBtn:removeBtn}}">
+                            <t-icon color="#fff" name="close" size="32rpx"></t-icon>
+                        </view>
+                    </view>
+                </t-grid-item>
+            </view>
+            <view class="{{classPrefix}}__drag-item" style="width:{{100/column}}%" wx:if="{{addBtn&&customLimit>0}}">
+                <t-grid-item ariaLabel="上传" bindclick="onAddTap" style="width:100%" tClass="{{classPrefix}}__grid" tClassContent="{{classPrefix}}__grid-content">
+                    <view class="{{classPrefix}}__wrapper" style="{{gridItemStyle}}">
+                        <slot name="add-content"></slot>
+                        <block wx:if="{{addContent}}">{{addContent}}</block>
+                        <view class="{{classPrefix}}__add-icon {{disabled?classPrefix+'__add-icon--disabled':''}}" wx:else>
+                            <t-icon name="add"></t-icon>
+                        </view>
+                    </view>
+                </t-grid-item>
+            </view>
+        </view>
+    </t-grid>
+</view>
+
+<wxs module="_" src="../common/utils.wxs"/>
+<wxs module="_this" src="upload.wxs"/>
+<wxs module="handler" src="drag.wxs"/>

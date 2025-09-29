@@ -1,0 +1,95 @@
+{
+  "entryPagePath": "pages/home/home",
+  "pages": [
+    "pages/home/home",
+    "pages/advertise/advertise",
+    "pages/share/share",
+    "pages/setting/setting"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "进行位置考勤"
+    }
+  },
+  "miniApp": {
+    "useAuthorizePage": true
+  },
+  "preloadRule": {
+    "pages/home/home": {
+      "network": "all",
+      "packages": [
+        "packages/sign-package",
+        "packages/tools-package",
+        "packages/static-package"
+      ]
+    }
+  },
+  "renderer": "webview",
+  "resolveAlias": {
+    "~/*": "/*",
+    "@utils/*": "utils/*"
+  },
+  "requiredPrivateInfos": [
+    "chooseLocation",
+    "getLocation"
+  ],
+  "componentFramework": "exparser",
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationStyle": "custom"
+  },
+  "subPackages": [
+    {
+      "root": "packages/sign-package/",
+      "pages": [
+        "pages/im/im",
+        "pages/vip/vip",
+        "pages/scan/scan",
+        "pages/help/help",
+        "pages/home/home",
+        "pages/login/login",
+        "pages/group/group",
+        "pages/course/course",
+        "pages/signin/signin",
+        "pages/activity/batch",
+        "pages/setting/im",
+        "pages/setting/users",
+        "pages/setting/common",
+        "pages/setting/setting",
+        "pages/setting/automatic",
+        "pages/cookies/cookies",
+        "pages/activity/activity",
+        "pages/admin/texts/texts"
+      ]
+    },
+    {
+      "root": "packages/tools-package/",
+      "pages": [
+        "pages/calc/calc",
+        "pages/hero/hero",
+        "pages/sport/sport",
+        "pages/waadri/waadri",
+        "pages/ipquery/ipquery",
+        "pages/location/location",
+        "pages/question/question"
+      ]
+    },
+    {
+      "root": "packages/static-package/",
+      "independent": true,
+      "pages": [
+        "pages/web/web",
+        "pages/error/error"
+      ]
+    },
+    {
+      "root": "donutAuthorize__/",
+      "independent": true,
+      "pages": [
+        "pages/miniProgramLoginAuthorize/miniProgramLoginAuthorize"
+      ]
+    }
+  ],
+  "plugins": {}
+}

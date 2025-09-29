@@ -1,0 +1,31 @@
+<ad aid="{{adId}}" margin="10rpx 30rpx 30rpx"></ad>
+<t-collapse expandIcon expandMutex bind:change="changeCollapse" theme="card" value="{{collapses}}" wx:if="{{aid&&(weiqian.length||yiqian.length)}}">
+    <t-collapse-panel header="{{yiqian.length}}人已签 · {{weiqian.length}}人未签" headerRightContent="{{collapses[0]=='0'?'收起':'展开'}}" value="0">
+        <scroll-view scrollY class="scroll-view" slot="content" type="list">
+            <view class="table">
+                <view class="tr">
+                    <view class="th">已监测到签到人员</view>
+                    <view class="th">已签到人员</view>
+                </view>
+                <view class="tr">
+                    <view class="td">{{weiqian.length?weiqian:'无'}}</view>
+                    <view class="td">{{yiqian.length?yiqian:'无'}}</view>
+                </view>
+            </view>
+        </scroll-view>
+    </t-collapse-panel>
+</t-collapse>
+<view class="desc">
+    <view class="center">扫码教程</view>
+    <view class="desc-text">1. 每10秒刷新的二维码</view>
+    <view class="desc-text">使用连续扫码，多扫几次，总有赶上的时候~</view>
+    <view class="desc-text">2. 不更新的二维码</view>
+    <view class="desc-text">点击扫码按钮，记得与同学确认是否成功哦~</view>
+</view>
+<view style="height:400rpx"></view>
+<view class="bottom-container">
+    <view class="button-box">
+        <t-button block bind:tap="scan" size="large" theme="primary" variant="outline">单次扫码</t-button>
+        <t-button block bind:tap="autoScan" size="large" theme="primary">连续扫码</t-button>
+    </view>
+</view>

@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "活动列表",
+  "navigationStyle": "default",
+  "usingComponents": {
+    "t-fab": "miniprogram_npm/tdesign-miniprogram/fab/fab",
+    "t-notice-bar": "miniprogram_npm/tdesign-miniprogram/notice-bar/notice-bar",
+    "ad": "packages/sign-package/pages/activity/components/ad/ad",
+    "no-data": "packages/sign-package/pages/activity/components/no-data/no-data",
+    "subscribe": "packages/sign-package/pages/activity/components/subscribe/subscribe",
+    "watermark": "packages/sign-package/pages/activity/components/watermark/watermark"
+  },
+  "enablePullDownRefresh": true
+}

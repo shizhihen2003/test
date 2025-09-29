@@ -1,0 +1,30 @@
+@import "../common/style/index.wxss";
+
+.t-swiper {
+    position: relative
+}
+
+.t-swiper-host {
+    border-radius: var(--td-swiper-radius,var(--td-radius-large,18rpx));
+    overflow: hidden;
+    -webkit-transform: translateY(0);
+    transform: translateY(0)
+}
+
+.t-swiper__item {
+    -webkit-align-items: center;
+    align-items: center;
+    box-sizing: border-box;
+    display: -webkit-flex;
+    display: flex;
+    padding: var(--td-swiper-item-padding,0)
+}
+
+.t-swiper__image {
+    transition: all .3s ease;
+    width: 100%
+}
+
+.t-swiper__image-host {
+    width: 100%
+}

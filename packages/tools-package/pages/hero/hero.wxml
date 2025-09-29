@@ -1,0 +1,44 @@
+<t-tabs bind:change="tabs" value="{{tab}}">
+    <t-tab-panel label="安卓Q区" value="aqq"></t-tab-panel>
+    <t-tab-panel label="安卓V区" value="awx"></t-tab-panel>
+    <t-tab-panel label="苹果Q区" value="iqq"></t-tab-panel>
+    <t-tab-panel label="苹果V区" value="iwx"></t-tab-panel>
+</t-tabs>
+<view class="search">
+    <t-search bind:change="search" placeholder="搜索" shape="round"></t-search>
+</view>
+<view class="container">
+    <view bind:tap="click" class="item" data-item="{{item}}" wx:for="{{searchList.length?searchList:list}}" wx:key="index">
+        <image class="item-image" mode="aspectFit" src="{{item.iconUrl}}"></image>
+        <view class="item-name">{{item.cname}}</view>
+    </view>
+</view>
+<t-popup bind:visible-change="closePopup" placement="center" visible="{{popup&&popup.show}}">
+    <view class="popup">
+        <view class="popup-title">{{popup.data.name}}</view>
+        <view class="popup-info">更新时间：{{popup.data.updatetime}}</view>
+        <view class="table">
+            <view class="tr">
+                <view class="td">小国标</view>
+                <view bind:tap="copy" class="td" data-text="{{popup.data.guobiao}}">{{popup.data.guobiao}}</view>
+                <view class="td"></view>
+            </view>
+            <view class="tr">
+                <view class="td">省标</view>
+                <view bind:tap="copy" class="td" data-text="{{popup.data.provincePower}}">{{popup.data.provincePower}}</view>
+                <view bind:tap="copy" class="td" data-text="{{popup.data.province}}">{{popup.data.province}}</view>
+            </view>
+            <view class="tr">
+                <view class="td">市标</view>
+                <view bind:tap="copy" class="td" data-text="{{popup.data.cityPower}}">{{popup.data.cityPower}}</view>
+                <view bind:tap="copy" class="td" data-text="{{popup.data.city}}">{{popup.data.city}}</view>
+            </view>
+            <view class="tr">
+                <view class="td">村标</view>
+                <view bind:tap="copy" class="td" data-text="{{popup.data.areaPower}}">{{popup.data.areaPower}}</view>
+                <view bind:tap="copy" class="td" data-text="{{popup.data.area}}">{{popup.data.area}}</view>
+            </view>
+        </view>
+    </view>
+</t-popup>
+<view style="height:200rpx"></view>

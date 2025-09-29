@@ -1,0 +1,40 @@
+<t-notice-bar content="请勿包含同类产品(XXT)或违法违规内容！" prefixIcon="error-circle-filled" visible="true"></t-notice-bar>
+<view class="input-box">
+    <t-input bind:change="input" data-input="appid" disabled="{{verify}}" label="小程序 AppID" placeholder="必须正确填写才能修改" value="{{appid}}"></t-input>
+    <t-input bind:change="input" data-input="secret" disabled="{{verify}}" label="小程序 Secret" placeholder="必须正确填写才能修改" type="{{verify?'password':'text'}}" value="{{secret}}"></t-input>
+</view>
+<view class="input-box" wx:if="{{verify}}">
+    <t-input bind:change="input" data-input="config.title" label="状态栏" placeholder="请输入内容，留空则使用默认配置" value="{{config.title}}"></t-input>
+    <t-input bind:change="input" data-input="config.shareTitle" label="分享标题" placeholder="请输入内容，留空则使用默认配置" value="{{config.shareTitle}}"></t-input>
+    <t-input bind:change="input" data-input="config.notice" label="通知公告" placeholder="请输入内容，留空则使用默认配置" value="{{config.notice}}"></t-input>
+    <t-input bind:change="input" data-input="config.dialog.title" label="弹窗标题" placeholder="请输入内容，留空则使用默认配置" value="{{config.dialog.title}}" wx:if="{{dialog}}"></t-input>
+    <t-input bind:change="input" data-input="config.dialog.content" label="弹窗正文" placeholder="请输入内容，留空则使用默认配置" value="{{config.dialog.content}}" wx:if="{{dialog}}"></t-input>
+    <t-textarea autosize="true" bind:blur="swiper" bind:change="input" data-input="swiper" label="轮播图" placeholder="每行一个链接，推荐4张以内，失去焦点后自动解析"></t-textarea>
+    <view class="swiper-preview" wx:if="{{config.swiperList.length}}">
+        <image bind:tap="preview" class="swiper-preview" data-url="{{item}}" mode="aspectFill" src="{{item}}" wx:for="{{config.swiperList}}" wx:key="idx"></image>
+    </view>
+</view>
+<view class="cell-box" wx:if="{{verify}}">
+    <t-cell title="重新弹窗">
+        <t-switch bind:change="dialog" disabled="{{dialog}}" size="small" slot="note" value="{{dialog}}"></t-switch>
+    </t-cell>
+</view>
+<t-popup bind:visible-change="closePopup" placement="bottom" visible="{{popup}}">
+    <view class="popup">
+        <t-cell title="{{item.title}}" wx:for="{{agree}}" wx:key="idx">
+            <view slot="description">
+                <text>{{item.description}}</text>
+            </view>
+            <t-switch bind:change="agree" data-index="{{index}}" size="small" slot="note" value="{{item.value}}"></t-switch>
+        </t-cell>
+    </view>
+    <view class="button-box">
+        <t-button block bind:tap="save" disabled="{{clickCD}}" theme="primary">确认保存 {{clickCD?clickCD+'s':''}}</t-button>
+    </view>
+</t-popup>
+<view class="button-box">
+    <t-button block bind:tap="verify" disabled="{{clickCD}}" theme="primary" variant="outline" wx:if="{{!verify}}">权限校验 {{clickCD?clickCD+'s':''}}</t-button>
+    <t-button block bind:tap="openPopup" disabled="{{clickCD}}" theme="primary" wx:if="{{verify}}">保存配置 {{clickCD?clickCD+'s':''}}</t-button>
+    <t-button block bind:tap="load" disabled="{{clickCD}}" theme="primary" variant="outline" wx:if="{{verify}}">拉取配置 {{clickCD?clickCD+'s':''}}</t-button>
+</view>
+<view style="height:200rpx"></view>

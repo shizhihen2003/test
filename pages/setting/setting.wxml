@@ -1,0 +1,19 @@
+<view class="desc">
+    <view>🎉 首页功能设置</view>
+</view>
+<view class="cell-box">
+    <t-cell title="{{item.label}}" wx:for="{{home}}" wx:key="index">
+        <t-switch bind:change="switch" data-switch="{{item.label}}" disabled="{{item.disabled}}" slot="note" value="{{item.value}}"></t-switch>
+        <view slot="description" wx:if="{{item.description}}">{{item.description}}</view>
+    </t-cell>
+</view>
+<view class="desc">
+    <view>🎃 小程序调试</view>
+</view>
+<view class="cell-box">
+    <t-cell note="{{env}}" title="环境"></t-cell>
+    <t-cell note="{{version}}" title="版本号"></t-cell>
+    <t-cell arrow hover bind:click="clear" description="注销后将登出所有账号，并清除所有缓存数据，再次使用小程序将是全新用户！" title="注销小程序"></t-cell>
+</view>
+<view bind:tap="help" class="help">不会用？点击阅读教程</view>
+<view style="height:200rpx"></view>

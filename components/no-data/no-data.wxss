@@ -1,0 +1,25 @@
+.view-no-data {
+    margin-top: calc(40vh - 300rpx);
+    text-align: center;
+    width: 100%
+}
+
+.image-no-data {
+    display: block;
+    height: 160rpx;
+    margin: 20rpx auto;
+    width: 160rpx
+}
+
+.text-no-data {
+    color: #000;
+    display: block;
+    font-size: 28rpx;
+    font-weight: 500
+}
+
+.desc-no-data {
+    color: gray;
+    display: block;
+    font-size: 24rpx
+}

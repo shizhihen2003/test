@@ -1,0 +1,30 @@
+.desc {
+    color: gray;
+    font-size: 24rpx;
+    line-height: 40rpx;
+    margin: 30rpx calc(30rpx + var(--margin) * .5)
+}
+
+.cell-box {
+    --td-font-size-m: 30rpx;
+    --td-cell-line-height: 32rpx;
+    --td-cell-vertical-padding: 28rpx;
+    --td-cell-group-title-font-size: 26rpx;
+    --td-cell-border-right-space: 20rpx;
+    --td-cell-description-font-size: 24rpx;
+    --td-cell-description-line-height: 30rpx;
+    background: #fff;
+    border-radius: var(--radius);
+    margin: var(--margin);
+    overflow: hidden
+}
+
+.image {
+    -webkit-align-items: center;
+    align-items: center;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-justify-content: center;
+    justify-content: center;
+    width: 80vw
+}

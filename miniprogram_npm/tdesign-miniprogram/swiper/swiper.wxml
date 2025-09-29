@@ -1,0 +1,14 @@
+<import src="../common/template/image.wxml"></import>
+<view class="class {{prefix}}-class {{classPrefix}}" style="{{_._style( [style,customStyle] )}}">
+    <swiper autoplay="{{autoplay}}" bindchange="onChange" circular="{{loop}}" class="{{classPrefix}}-host" current="{{current}}" displayMultipleItems="{{displayMultipleItems}}" duration="{{duration}}" easingFunction="{{easingFunction}}" interval="{{interval}}" nextMargin="{{nextMargin}}" previousMargin="{{previousMargin}}" snapToEdge="{{snapToEdge}}" style="height:{{_.addUnit(height)}}" vertical="{{direction=='vertical'}}">
+        <swiper-item ariaHidden="{{navCurrent!==index}}" ariaLabel="{{_.isObject(item)?item.ariaLabel:''}}" ariaRole="image" bind:tap="onTap" class="{{_.cls( classPrefix+'__item',[ [ 'preview',_this.isPrev(navCurrent,index,list) ],[ 'next',_this.isNext(navCurrent,index,list) ] ] )}}" data-index="{{index}}" wx:for="{{list}}" wx:key="index">
+            <template is="image" data="{{tClass:_this.getImageClass(prefix,navCurrent,index,list),style:'height: '+_.addUnit(height),src:_.isObject(item)?item.value:item,mode:'aspectFill',dataset:index,...imageProps,bindload:'onImageLoad'}}"></template>
+        </swiper-item>
+    </swiper>
+    <t-swiper-nav bind:nav-btn-change="onNavBtnChange" current="{{navCurrent||0}}" direction="{{direction||'horizontal'}}" minShowNum="{{navigation.minShowNum||2}}" paginationPosition="{{paginationPosition||'bottom'}}" showControls="{{navigation.showControls||false}}" tClass="{{prefix}}-class-nav" total="{{list.length||0}}" type="{{navigation.type||'dots'}}" wx:if="{{navigation}}"></t-swiper-nav>
+    <slot name="navigation"></slot>
+    <slot name="nav"></slot>
+</view>
+
+<wxs module="_this" src="index.wxs"/>
+<wxs module="_" src="../common/utils.wxs"/>

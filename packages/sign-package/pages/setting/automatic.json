@@ -1,0 +1,15 @@
+{
+  "usingComponents": {
+    "t-input": "miniprogram_npm/tdesign-miniprogram/input/input",
+    "t-popup": "miniprogram_npm/tdesign-miniprogram/popup/popup",
+    "t-cell": "miniprogram_npm/tdesign-miniprogram/cell/cell",
+    "t-button": "miniprogram_npm/tdesign-miniprogram/button/button",
+    "t-avatar": "miniprogram_npm/tdesign-miniprogram/avatar/avatar",
+    "ad": "packages/sign-package/pages/setting/components/ad/ad",
+    "no-data": "packages/sign-package/pages/setting/components/no-data/no-data",
+    "subscribe": "packages/sign-package/pages/setting/components/subscribe/subscribe",
+    "watermark": "packages/sign-package/pages/setting/components/watermark/watermark"
+  },
+  "navigationStyle": "default",
+  "navigationBarTitleText": "课程默认配置"
+}

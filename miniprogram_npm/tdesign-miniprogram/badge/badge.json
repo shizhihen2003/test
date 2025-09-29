@@ -1,0 +1,10 @@
+{
+  "component": true,
+  "styleIsolation": "apply-shared",
+  "usingComponents": {
+    "ad": "miniprogram_npm/tdesign-miniprogram/badge/components/ad/ad",
+    "no-data": "miniprogram_npm/tdesign-miniprogram/badge/components/no-data/no-data",
+    "subscribe": "miniprogram_npm/tdesign-miniprogram/badge/components/subscribe/subscribe",
+    "watermark": "miniprogram_npm/tdesign-miniprogram/badge/components/watermark/watermark"
+  }
+}

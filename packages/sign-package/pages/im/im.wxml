@@ -1,0 +1,76 @@
+<watermark text="{{watermark}}"></watermark>
+<view wx:if="{{!url}}">
+    <ad aid="{{adId}}" margin="10rpx 30rpx 30rpx"></ad>
+    <view class="container">
+        <view class="status-item">
+            <view class="status-item-label">账号</view>
+            <view class="status-item-value">{{userinfo.name}} {{userinfo.phone}}</view>
+        </view>
+        <view class="status-item" wx:if="{{ringing&&(!imAuto.length||!vip)}}">
+            <view class="status-item-label">响铃提醒</view>
+            <view class="status-item-value">已开启响铃提醒</view>
+        </view>
+        <view class="status-item" wx:if="{{ringing&&imAuto.length&&vip}}">
+            <view class="status-item-label">自动操作</view>
+            <view class="status-item-value">{{util.joinTypes(imAuto,types)}}</view>
+        </view>
+        <view class="status-item">
+            <view class="status-item-label">连接状态</view>
+            <view class="status-item-value">{{status||'未连接'}}</view>
+        </view>
+    </view>
+    <view class="container" wx:if="{{!status}}">
+        <view class="title">使用说明</view>
+        <view class="desc-title">1. 是不是自动学习？</view>
+        <view class="desc-text">不是，本小程序不提供任何自动学习！</view>
+        <view class="desc-title">2. 收不到群聊消息？</view>
+        <view class="desc-text">群聊学习只能收到一次，App打开后小程序将无法获取！</view>
+        <view class="desc-title">3. 谨慎使用</view>
+        <view class="desc-text">退出页面后，已收到的群聊学习将无法再次获取！</view>
+    </view>
+    <view class="activities-container" wx:if="{{status&&activities.length}}">
+        <view bind:longpress="delete" bind:tap="to" class="item" data-item="{{item}}" wx:for="{{activities}}" wx:key="index">
+            <image class="item-logo" mode="aspectFill" src="{{item.img}}"></image>
+            <view class="item-info">
+                <view class="item-name">
+                    <text class="history-tip" wx:if="{{item.history}}">历史签到</text>
+                    <text class="now-tip" wx:if="{{!item.history&&index==activities.length-1}}">最新签到</text>
+                    <text>{{item.type}}</text>
+                </view>
+                <view class="item-desc">
+                    <view wx:if="{{item.courseName}}">课程名称：{{item.courseName}}</view>
+                    <view>活动名称：{{item.title}}</view>
+                    <view>检测时间：{{item.time}}</view>
+                    <view wx:if="{{result[item.activeId]}}">
+                        <text>签到结果：</text>
+                        <text class="brand">{{result[item.activeId]}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="bottom-button" wx:if="{{status!='已连接'}}">
+        <t-button block disabled="true" size="large" theme="primary" wx:if="{{!userinfo.im.username}}">请尝试重新登录账号</t-button>
+        <t-button block bind:tap="connect" disabled="{{clickCD}}" size="large" theme="primary" wx:if="{{userinfo.im.username&&!disabled}}">点击开始监控 {{clickCD?clickCD+'s':''}}</t-button>
+        <t-button block bind:tap="toMisaka" size="large" theme="primary" wx:if="{{userinfo.im.username&&disabled}}">前往小程序监控</t-button>
+    </view>
+</view>
+<web-view src="{{url}}" wx:if="{{url}}"></web-view>
+<view style="height:200rpx"></view>
+
+<wxs module="util">
+module.exports = ({
+  joinTypes: (function(arr, types) {
+    if (!arr || arr.length === 0) return ('');;
+    var seen = ({});
+    var result = '';
+    for (var i = 0; i < arr.length; i++) {
+      var key = arr[((nt_0 = (i), null == nt_0 ? undefined : 'number' === typeof nt_0 ? nt_0 : "" + nt_0))];
+      if (seen[((nt_1 = (key), null == nt_1 ? undefined : 'number' === typeof nt_1 ? nt_1 : "" + nt_1))]) continue;;
+      seen[((nt_2 = (key), null == nt_2 ? undefined : 'number' === typeof nt_2 ? nt_2 : "" + nt_2))] = true;
+      result += (result ? '、' : '') + types[((nt_3 = (key), null == nt_3 ? undefined : 'number' === typeof nt_3 ? nt_3 : "" + nt_3))]
+    };
+    return (result)
+  }),
+});
+</wxs>

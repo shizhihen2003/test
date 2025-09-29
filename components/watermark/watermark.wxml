@@ -1,0 +1,3 @@
+<view class="water-top">
+    <view class="water-text" wx:for="{{56}}" wx:key="index">{{_text}}</view>
+</view>

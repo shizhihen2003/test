@@ -1,0 +1,13 @@
+{
+  "usingComponents": {
+    "t-search": "miniprogram_npm/tdesign-miniprogram/search/search",
+    "t-divider": "miniprogram_npm/tdesign-miniprogram/divider/divider",
+    "t-collapse-panel": "miniprogram_npm/tdesign-miniprogram/collapse-panel/collapse-panel",
+    "ad": "packages/tools-package/pages/ipquery/components/ad/ad",
+    "no-data": "packages/tools-package/pages/ipquery/components/no-data/no-data",
+    "subscribe": "packages/tools-package/pages/ipquery/components/subscribe/subscribe",
+    "watermark": "packages/tools-package/pages/ipquery/components/watermark/watermark"
+  },
+  "navigationBarTitleText": "IP 归属地查询",
+  "navigationStyle": "default"
+}

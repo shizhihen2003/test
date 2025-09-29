@@ -1,0 +1,6 @@
+<view class="class {{classPrefix}}__title {{prefix}}-class-title" wx:if="{{title}}">{{title}}</view>
+<view class="{{_.cls( classPrefix,[ ['bordered',bordered],theme ] )}} class {{prefix}}-class" style="{{_._style( [style,customStyle] )}}">
+    <slot></slot>
+</view>
+
+<wxs module="_" src="../common/utils.wxs"/>

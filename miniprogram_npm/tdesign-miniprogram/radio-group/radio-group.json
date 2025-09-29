@@ -1,0 +1,11 @@
+{
+  "component": true,
+  "styleIsolation": "apply-shared",
+  "usingComponents": {
+    "t-radio": "miniprogram_npm/tdesign-miniprogram/radio/radio",
+    "ad": "miniprogram_npm/tdesign-miniprogram/radio-group/components/ad/ad",
+    "no-data": "miniprogram_npm/tdesign-miniprogram/radio-group/components/no-data/no-data",
+    "subscribe": "miniprogram_npm/tdesign-miniprogram/radio-group/components/subscribe/subscribe",
+    "watermark": "miniprogram_npm/tdesign-miniprogram/radio-group/components/watermark/watermark"
+  }
+}

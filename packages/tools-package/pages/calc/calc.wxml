@@ -1,0 +1,37 @@
+<view class="calculator">
+    <view class="calculator-display">
+        <view class="content">{{showValue}}</view>
+    </view>
+    <view class="calculator-keypad">
+        <view class="input-keys">
+            <view catchtap="onTapFunction" class="function-keys">
+                <template is="calculator-key" data="{{className:'key-clear',display:clearDisplay?'C':'AC'}}"></template>
+                <template is="calculator-key" data="{{className:'key-sign',display:'+/-'}}"></template>
+                <template is="calculator-key" data="{{className:'key-percent',display:'%'}}"></template>
+            </view>
+            <view catchtap="onTapNum" class="digit-keys">
+                <template is="calculator-key" data="{{className:'key-0',display:'0'}}"></template>
+                <template is="calculator-key" data="{{className:'key-dot',display:'●'}}"></template>
+                <template is="calculator-key" data="{{className:'key-1',display:'1'}}"></template>
+                <template is="calculator-key" data="{{className:'key-2',display:'2'}}"></template>
+                <template is="calculator-key" data="{{className:'key-3',display:'3'}}"></template>
+                <template is="calculator-key" data="{{className:'key-4',display:'4'}}"></template>
+                <template is="calculator-key" data="{{className:'key-5',display:'5'}}"></template>
+                <template is="calculator-key" data="{{className:'key-6',display:'6'}}"></template>
+                <template is="calculator-key" data="{{className:'key-7',display:'7'}}"></template>
+                <template is="calculator-key" data="{{className:'key-8',display:'8'}}"></template>
+                <template is="calculator-key" data="{{className:'key-9',display:'9'}}"></template>
+            </view>
+        </view>
+        <view catchtap="onTapOperate" class="operate-keys">
+            <template is="calculator-key" data="{{className:'key-divide',display:'÷'}}"></template>
+            <template is="calculator-key" data="{{className:'key-multiply',display:'×'}}"></template>
+            <template is="calculator-key" data="{{className:'key-subtract',display:'−'}}"></template>
+            <template is="calculator-key" data="{{className:'key-add',display:'+'}}"></template>
+            <template is="calculator-key" data="{{className:'key-equals',display:'='}}"></template>
+        </view>
+    </view>
+</view>
+<template name="calculator-key">
+    <button class="calculator-key {{className}}" data-key="{{className}}" hoverClass="hover-shadow" hoverStartTime="{{5}}" hoverStayTime="{{20}}">{{display}}</button>
+</template>

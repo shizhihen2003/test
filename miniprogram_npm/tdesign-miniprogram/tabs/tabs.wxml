@@ -1,0 +1,31 @@
+<import src="../common/template/badge.wxml"></import>
+<import src="../common/template/icon.wxml"></import>
+<view class="{{_.cls( classPrefix,[placement] )}} class {{prefix}}-class" style="{{_._style( [style,customStyle] )}}">
+    <t-sticky bind:scroll="onTouchScroll" container="{{stickyProps.container}}" disabled="{{!sticky}}" offsetTop="{{stickyProps.offsetTop||0}}" tClass="{{_.cls( classPrefix+'__sticky',[placement] )}}" zIndex="{{stickyProps.zIndex||'1'}}">
+        <view class="{{_.cls( classPrefix+'__wrapper',[theme] )}}">
+            <scroll-view enableFlex enablePassive enhanced scrollAnchoring scrollWithAnimation bind:scroll="onScroll" class="{{_.cls( classPrefix+'__scroll',[ placement,['split',split] ] )}}" scrollLeft="{{offset}}" scrollX="{{true}}" showScrollbar="{{false}}" type="list">
+                <view ariaRole="tablist" class="{{_.cls( classPrefix+'__nav',[ placement,['evenly',spaceEvenly] ] )}}">
+                    <view ariaControls="{{tabID+'_panel_'+index}}" ariaDisabled="{{item.disabled}}" ariaLabel="{{ariaLabel||(item.badgeProps.dot||item.badgeProps.count?item.label+_.getBadgeAriaLabel(...item.badgeProps):'')}}" ariaRole="tab" ariaSelected="{{currentIndex===index}}" bind:tap="onTabTap" class="{{_.cls( classPrefix+'__item',[ theme,['evenly',spaceEvenly],placement,['disabled',item.disabled],['active',currentIndex===index] ] )}} {{currentIndex===index?prefix+'-class-active':''}} {{prefix}}-class-item" data-index="{{index}}" wx:for="{{tabs}}" wx:key="index">
+                        <view ariaHidden="{{item.badgeProps.dot||item.badgeProps.count}}" class="{{_.cls( classPrefix+'__item-inner',[ theme,['active',currentIndex===index] ] )}}">
+                            <template is="icon" data="{{tClass:classPrefix+'__icon',...item.icon}}" wx:if="{{item.icon}}"></template>
+                            <template is="badge" data="{{ ...item.badgeProps,content:item.label,tClass:_.cls( classPrefix+'__badge',[ ['disabled',item.disabled],['active',currentIndex===index] ] ) }}" wx:if="{{item.badgeProps}}"></template>
+                            <block wx:else>{{item.label}}</block>
+                        </view>
+                        <view class="{{classPrefix}}__item-prefix" wx:if="{{theme=='card'&&currentIndex-1==index}}"></view>
+                        <view class="{{classPrefix}}__item-suffix" wx:if="{{theme=='card'&&currentIndex+1==index}}"></view>
+                    </view>
+                    <view class="{{_.cls( classPrefix+'__track',[placement] )}} {{prefix}}-class-track" style="{{_tabs.trackStyle(trackOption)}}" wx:if="{{theme=='line'&&showBottomLine}}"></view>
+                </view>
+            </scroll-view>
+        </view>
+    </t-sticky>
+    <slot name="middle"></slot>
+    <view bind:touchcancel="onTouchEnd" bind:touchend="onTouchEnd" bind:touchmove="onTouchMove" bind:touchstart="onTouchStart" class="{{_.cls( classPrefix+'__content',[ ['animated',animation] ] )}}">
+        <view class="{{classPrefix}}__content-inner {{prefix}}-class-content" style="{{_tabs.animate( {duration:animation.duration,currentIndex:currentIndex} )}}">
+            <slot></slot>
+        </view>
+    </view>
+</view>
+
+<wxs module="_tabs" src="tabs.wxs"/>
+<wxs module="_" src="../common/utils.wxs"/>

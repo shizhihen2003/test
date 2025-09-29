@@ -1,0 +1,42 @@
+.title {
+    font-size: 26rpx;
+    font-weight: 600;
+    margin-top: 25rpx;
+    text-align: center
+}
+
+.desc {
+    color: gray;
+    font-size: 24rpx;
+    line-height: 40rpx;
+    margin: 30rpx calc(30rpx + var(--margin) * .5)
+}
+
+.container {
+    --td-font-size-m: 26rpx;
+    --td-input-vertical-padding: 15rpx 28rpx;
+    --td-input-border-left-space: 28rpx;
+    --td-input-placeholder-text-font-size: 26rpx;
+    --td-input-border-right-space: 30rpx;
+    --td-input-label-max-width: 10em;
+    --td-cell-line-height: 45rpx;
+    --td-cell-vertical-padding: 15rpx;
+    --td-cell-title-font-size: 26rpx;
+    --td-cell-border-right-space: 20rpx;
+    --td-cell-description-font-size: 24rpx;
+    --td-cell-description-line-height: 30rpx;
+    --td-cell-border-color: #fff;
+    --td-radio-font-size: 28rpx;
+    --td-radio-icon-size: 28rpx;
+    --td-radio-label-line-height: 28rpx;
+    --td-radio-content-font-size: 20rpx;
+    --td-radio-content-line-height: 24rpx;
+    background: #fff;
+    border-radius: var(--radius);
+    margin: var(--margin);
+    overflow: hidden
+}
+
+.blue {
+    --td-cell-title-color: var(--color)
+}

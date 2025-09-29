@@ -1,0 +1,30 @@
+<view style="height:180rpx"></view>
+<view class="title">
+    <text>奖励状态：</text>
+    <text class="{{wxs.color(signture)}}">{{signture?'已获得':'未获得'}}</text>
+</view>
+<view bind:longpress="location" class="info">{{info}}</view>
+<ad aid="{{adId}}" margin="30rpx"></ad>
+<view class="button-box" wx:if="{{isLoad}}">
+    <t-button block bind:tap="play" size="large" theme="primary" variant="outline">{{signture?'您已观看':text}}</t-button>
+    <t-button block bind:tap="back" size="large" theme="primary" wx:if="{{!backApp}}">{{signture?'返回领取权益':'放弃并返回'}}</t-button>
+    <t-button block appParameter="{{signture?'1':'0'}}" openType="app" size="large" theme="primary" wx:if="{{backApp}}">{{signture?'返回App领取权益':'放弃并返回App'}}</t-button>
+</view>
+<view class="button-box" wx:else>
+    <t-button block disabled="true" loading="true" size="large" theme="primary">正在加载</t-button>
+</view>
+<view class="desc">
+    <view class="center">名言分享</view>
+    <view class="desc-text">1. 广告是一扇窗，透过它，我们看见世界的多样与精彩。</view>
+    <view class="desc-text">2. Advertising serves as a cultural compass, guiding public attention towards ideas that matter.</view>
+    <view class="desc-text">3. 通过广告，信息得以在广阔的世界中找到它的聆听者。</view>
+    <view class="desc-text">4. Good advertising breaks down barriers and builds connections between ideas and people.</view>
+    <view class="desc-text">5. 广告是一种力量，能够唤醒沉睡的需求和潜藏的好奇心。</view>
+    <view class="desc-text">6. With every ad, a new narrative begins, enriching the tapestry of shared human experience.</view>
+</view>
+
+<wxs module="wxs">
+module.exports.color = (function(status) {
+  return (status ? 'green' : 'gray')
+});
+</wxs>

@@ -1,0 +1,11 @@
+{
+  "usingComponents": {
+    "t-button": "miniprogram_npm/tdesign-miniprogram/button/button",
+    "ad": "packages/tools-package/pages/location/components/ad/ad",
+    "no-data": "packages/tools-package/pages/location/components/no-data/no-data",
+    "subscribe": "packages/tools-package/pages/location/components/subscribe/subscribe",
+    "watermark": "packages/tools-package/pages/location/components/watermark/watermark"
+  },
+  "navigationBarTitleText": "坐标拾取",
+  "navigationStyle": "default"
+}

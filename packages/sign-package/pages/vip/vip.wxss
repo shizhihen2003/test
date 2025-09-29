@@ -1,0 +1,94 @@
+.logo {
+    border-radius: 999rpx;
+    height: 120rpx;
+    margin: 10rpx calc(50% - 60rpx);
+    width: 120rpx
+}
+
+.info {
+    color: gray
+}
+
+.info,.what {
+    font-size: 26rpx;
+    line-height: 45rpx;
+    margin: 30rpx auto;
+    text-align: center
+}
+
+.what {
+    color: var(--color);
+    text-decoration: underline
+}
+
+.input {
+    border-radius: 20rpx;
+    margin: 30rpx
+}
+
+.button-box {
+    display: -webkit-flex;
+    display: flex;
+    gap: 40rpx;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin: 30rpx
+}
+
+.button {
+    display: inline-block;
+    -webkit-flex: 1;
+    flex: 1
+}
+
+.box {
+    -webkit-align-items: center;
+    align-items: center;
+    border-radius: 15px;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-justify-content: center;
+    justify-content: center;
+    text-align: center
+}
+
+.account-list {
+    display: block;
+    text-align: left;
+    width: 680rpx
+}
+
+.account-item {
+    border-radius: 15rpx;
+    display: -webkit-flex;
+    display: flex;
+    margin: 10rpx 20rpx;
+    padding: 10rpx;
+    position: relative
+}
+
+.account-item-info {
+    margin: 10rpx
+}
+
+.account-item-avatar,.account-popup-avatar {
+    background: #f6f6f6;
+    border-radius: 10rpx;
+    display: inline-block;
+    height: 80rpx;
+    margin: 10rpx;
+    width: 80rpx
+}
+
+.account-item-nickname {
+    color: #3b3b3b;
+    width: 370rpx
+}
+
+.account-item-expire {
+    color: gray;
+    font-size: 24rpx;
+    margin-top: 8rpx
+}

@@ -1,0 +1,6 @@
+.info {
+    color: gray;
+    font-size: 36rpx;
+    margin: 30vh auto;
+    text-align: center
+}

@@ -1,0 +1,32 @@
+@font-face {
+    font-family: SourceHan;
+    font-style: normal;
+    font-weight: 400;
+    src: url("https://cdn.micono.eu.org/fonts/思源黑体.woff2")
+}
+
+.water-top {
+    display: grid;
+    grid-auto-rows: 180rpx;
+    grid-template-columns: repeat(auto-fill,minmax(320rpx,1fr));
+    height: 200vh;
+    left: -50vw;
+    pointer-events: none;
+    position: fixed;
+    top: -50vh;
+    -webkit-transform: rotate(-20deg);
+    transform: rotate(-20deg);
+    width: 200vw;
+    z-index: 9999
+}
+
+.water-text {
+    color: #000;
+    font-family: SourceHan,sans-serif;
+    font-size: 28rpx;
+    height: 50rpx;
+    line-height: 50rpx;
+    opacity: .12;
+    text-align: center;
+    white-space: nowrap
+}

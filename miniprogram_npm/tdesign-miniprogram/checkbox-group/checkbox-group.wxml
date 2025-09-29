@@ -1,0 +1,6 @@
+<view class="{{classPrefix}} class {{prefix}}-class" style="{{_._style( [style,customStyle] )}}">
+    <slot></slot>
+    <t-checkbox bind:change="handleInnerChildChange" block="{{item.block||true}}" borderless="{{borderless}}" checkAll="{{item.checkAll||false}}" checked="{{item.checked||false}}" class="{{prefix}}-checkbox-option" content="{{item.content||''}}" contentDisabled="{{item.contentDisabled||false}}" data-item="{{item}}" disabled="{{item.disabled==null?disabled:item.disabled}}" icon="{{item.icon||'circle'}}" indeterminate="{{item.indeterminate||false}}" label="{{item.label||item.text||''}}" maxContentRow="{{item.maxContentRow||5}}" maxLabelRow="{{item.maxLabelRow||3}}" name="{{item.name||''}}" placement="{{item.placement||'left'}}" readonly="{{item.readonly||false}}" value="{{item.value==null?'':item.value}}" wx:for="{{checkboxOptions}}" wx:key="value"></t-checkbox>
+</view>
+
+<wxs module="_" src="../common/utils.wxs"/>

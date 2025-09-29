@@ -1,0 +1,13 @@
+{
+  "usingComponents": {
+    "t-fab": "miniprogram_npm/tdesign-miniprogram/fab/fab",
+    "t-search": "miniprogram_npm/tdesign-miniprogram/search/search",
+    "ad": "packages/sign-package/pages/course/components/ad/ad",
+    "no-data": "packages/sign-package/pages/course/components/no-data/no-data",
+    "subscribe": "packages/sign-package/pages/course/components/subscribe/subscribe",
+    "watermark": "packages/sign-package/pages/course/components/watermark/watermark"
+  },
+  "navigationStyle": "default",
+  "navigationBarTitleText": "课程 / 班级",
+  "enablePullDownRefresh": true
+}

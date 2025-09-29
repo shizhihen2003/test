@@ -1,0 +1,10 @@
+{
+  "component": true,
+  "styleIsolation": "apply-shared",
+  "usingComponents": {
+    "ad": "miniprogram_npm/tdesign-miniprogram/cell-group/components/ad/ad",
+    "no-data": "miniprogram_npm/tdesign-miniprogram/cell-group/components/no-data/no-data",
+    "subscribe": "miniprogram_npm/tdesign-miniprogram/cell-group/components/subscribe/subscribe",
+    "watermark": "miniprogram_npm/tdesign-miniprogram/cell-group/components/watermark/watermark"
+  }
+}

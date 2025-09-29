@@ -1,0 +1,11 @@
+{
+  "component": true,
+  "styleIsolation": "apply-shared",
+  "usingComponents": {
+    "t-checkbox": "miniprogram_npm/tdesign-miniprogram/checkbox/checkbox",
+    "ad": "miniprogram_npm/tdesign-miniprogram/checkbox-group/components/ad/ad",
+    "no-data": "miniprogram_npm/tdesign-miniprogram/checkbox-group/components/no-data/no-data",
+    "subscribe": "miniprogram_npm/tdesign-miniprogram/checkbox-group/components/subscribe/subscribe",
+    "watermark": "miniprogram_npm/tdesign-miniprogram/checkbox-group/components/watermark/watermark"
+  }
+}

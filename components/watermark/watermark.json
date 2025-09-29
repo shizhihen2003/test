@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "ad": "components/watermark/components/ad/ad",
+    "no-data": "components/watermark/components/no-data/no-data",
+    "subscribe": "components/watermark/components/subscribe/subscribe",
+    "watermark": "components/watermark/components/watermark/watermark"
+  }
+}

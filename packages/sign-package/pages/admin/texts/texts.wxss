@@ -1,0 +1,46 @@
+page {
+    --td-font-size-m: 26rpx;
+    --td-textarea-vertical-padding: 20rpx;
+    --td-button-border-radius: 20rpx;
+    --td-cell-line-height: 60rpx;
+    --td-cell-vertical-padding: 15rpx;
+    --td-cell-title-font-size: 26rpx;
+    --td-cell-description-font-size: 24rpx;
+    --td-cell-border-right-space: 20rpx;
+    --td-input-vertical-padding: 20rpx;
+    --td-input-border-left-space: 20rpx;
+    --td-input-border-right-space: 20rpx;
+    --td-input-placeholder-text-font-size: 26rpx
+}
+
+.cell-box,.input-box {
+    margin-bottom: 20rpx
+}
+
+.button-box {
+    gap: 15rpx;
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+    margin: 30rpx
+}
+
+.button-box,wx-view.swiper-preview {
+    display: -webkit-flex;
+    display: flex
+}
+
+wx-view.swiper-preview {
+    background: #fff;
+    gap: 25rpx;
+    padding: 0 32rpx 32rpx
+}
+
+wx-image.swiper-preview {
+    height: 80rpx;
+    width: 80rpx
+}
+
+.popup {
+    padding-bottom: 180rpx;
+    padding-top: 32rpx
+}

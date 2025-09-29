@@ -1,0 +1,18 @@
+<view class="notice">
+    <t-notice-bar content="{{notice}}" marquee="{{({speed:60,loop:-1,delay:0})}}" prefixIcon="sound" visible="true"></t-notice-bar>
+</view>
+<view class="swiper">
+    <t-swiper bind:click="click" duration="1000" height="300rpx" interval="3000" list="{{swiperList}}" navigation="{{({type:'dots-bar'})}}"></t-swiper>
+</view>
+<view class="grid">
+    <t-grid column="0">
+        <t-grid-item bindtap="navigate" data-url="{{item.url}}" description="{{item.desc}}" image="{{item.image}}" text="{{item.name}}" wx:for="{{home}}" wx:key="idx"></t-grid-item>
+    </t-grid>
+</view>
+<t-dialog bind:confirm="confirm" confirmBtn="{{({content:'知道了，不再提醒',variant:'base'})}}" content="{{dialog.content||''}}" title="{{dialog.title||''}}" visible="{{dialog.content}}">
+    <image class="dialog-image" mode="aspectFill" slot="top" src="{{dialog.image}}" wx:if="{{dialog.image}}"></image>
+</t-dialog>
+<view class="official">
+    <image class="official-image" mode="aspectFit" showMenuByLongpress="true" src="{{official}}"></image>
+</view>
+<ad aid="{{adId}}" margin="30rpx"></ad>

@@ -1,0 +1,15 @@
+{
+  "usingComponents": {
+    "t-swiper": "miniprogram_npm/tdesign-miniprogram/swiper/swiper",
+    "t-notice-bar": "miniprogram_npm/tdesign-miniprogram/notice-bar/notice-bar",
+    "t-grid": "miniprogram_npm/tdesign-miniprogram/grid/grid",
+    "t-grid-item": "miniprogram_npm/tdesign-miniprogram/grid-item/grid-item",
+    "t-dialog": "miniprogram_npm/tdesign-miniprogram/dialog/dialog",
+    "ad": "pages/home/components/ad/ad",
+    "no-data": "pages/home/components/no-data/no-data",
+    "subscribe": "pages/home/components/subscribe/subscribe",
+    "watermark": "pages/home/components/watermark/watermark"
+  },
+  "navigationStyle": "default",
+  "navigationBarTitleText": ""
+}

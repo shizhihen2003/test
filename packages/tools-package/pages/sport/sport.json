@@ -1,0 +1,15 @@
+{
+  "usingComponents": {
+    "t-radio": "miniprogram_npm/tdesign-miniprogram/radio/radio",
+    "t-radio-group": "miniprogram_npm/tdesign-miniprogram/radio-group/radio-group",
+    "t-notice-bar": "miniprogram_npm/tdesign-miniprogram/notice-bar/notice-bar",
+    "t-input": "miniprogram_npm/tdesign-miniprogram/input/input",
+    "t-button": "miniprogram_npm/tdesign-miniprogram/button/button",
+    "ad": "packages/tools-package/pages/sport/components/ad/ad",
+    "no-data": "packages/tools-package/pages/sport/components/no-data/no-data",
+    "subscribe": "packages/tools-package/pages/sport/components/subscribe/subscribe",
+    "watermark": "packages/tools-package/pages/sport/components/watermark/watermark"
+  },
+  "navigationBarTitleText": "运动打卡",
+  "navigationStyle": "default"
+}

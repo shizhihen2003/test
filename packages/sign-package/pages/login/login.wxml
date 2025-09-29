@@ -1,0 +1,62 @@
+<watermark text="{{watermark}}"></watermark>
+<view class="container" wx:if="{{!addAccount}}">
+    <view bind:tap="toVIP" class="info" wx:if="{{accounts.length>=2}}">会员支持批量签到哦~</view>
+    <view catch:tap="switch" class="item" data-index="{{index}}" wx:for="{{accounts}}" wx:key="index">
+        <image class="item-avatar" mode="aspectFill" src="https://photo.chaoxing.com/p/{{item.puid}}_80"></image>
+        <view class="item-info">
+            <view class="item-name">
+                <text class="active-item-name" wx:if="{{index==nowIndex}}">当前账号</text>
+                <text>{{item.name||'正在登录...'}}</text>
+            </view>
+            <view class="item-desc">ID #{{item.username}}</view>
+            <image catch:tap="logout" class="item-logout" data-item="{{item}}" mode="aspectFill" src="../../static/svg/logout.svg" wx:if="{{!disabled&&(index!=nowIndex||accounts.length==1)}}"></image>
+        </view>
+    </view>
+    <view bind:tap="addAccount" class="item" wx:if="{{!disabled}}">
+        <image class="item-avatar-add" mode="aspectFill" src="../../static/svg/add_account.svg"></image>
+        <view class="item-info">
+            <view class="item-name">添加新账号</view>
+            <view class="item-desc">你还在等什么，快来使用吧！</view>
+        </view>
+    </view>
+    <view bind:tap="qrcode" class="item" wx:if="{{disabled}}">
+        <image class="item-avatar-add" mode="aspectFill" src="../../static/svg/add_account.svg"></image>
+        <view class="item-info">
+            <view class="item-name">无法添加账号</view>
+            <view class="item-desc">此小程序暂时无法添加账号，公众号获取最新小程序！</view>
+        </view>
+    </view>
+</view>
+<view class="container" wx:if="{{addAccount}}">
+    <view class="login-title">添加帐号</view>
+    <view class="login-desc">✨ 长按首页卡片，关注公众号，防止迷路</view>
+    <view class="login-desc">✨ 多次密码错误，将会冻结账号15分钟</view>
+    <view class="login-desc" wx:if="{{smsShow}}">⚠️ 短信登录不支持分享</view>
+    <view class="input-container">
+        <image class="input-icon" mode="aspectFill" src="../../static/svg/mobile.svg"></image>
+        <input bindinput="input" class="input-value" data-key="username" placeholder="请输入帐号" type="number" value="{{username}}"></input>
+    </view>
+    <view class="input-container" wx:if="{{!smsShow}}">
+        <image bind:tap="showPassword" class="input-icon" mode="aspectFit" src="../../static/svg/hidden_password.svg" wx:if="{{!showPassword}}"></image>
+        <image bind:tap="showPassword" class="input-icon" mode="aspectFit" src="../../static/svg/show_password.svg" wx:if="{{showPassword}}"></image>
+        <input bindinput="input" class="input-value" data-key="password" password="{{!showPassword}}" placeholder="请输入密码" type="text" value="{{password}}"></input>
+    </view>
+    <view class="input-container" wx:if="{{smsShow}}">
+        <image class="input-icon" mode="aspectFit" src="../../static/svg/sms.svg" wx:if="{{!showPassword}}"></image>
+        <input bindinput="input" class="sms-input-value" data-key="sms" placeholder="请输入短信验证码" type="number" value="{{sms}}"></input>
+        <view bind:tap="sendSms" class="send-sms" wx:if="{{!hiddenSend}}">发送验证码</view>
+    </view>
+    <view bind:tap="toSms" class="toSms" wx:if="{{vip}}">{{smsShow?'账号密码登录':'短信验证码登录'}}</view>
+    <view bind:tap="toRegister" class="toRegister" wx:if="{{!vip}}">还没有账号？点这里去注册</view>
+    <view class="back-button" wx:if="{{!privacy}}">请先阅读并同意用户协议</view>
+    <view bind:tap="login" class="login-button" wx:if="{{privacy}}">登录</view>
+    <view bind:tap="agree" class="privacy">
+        <image class="agree-icon" mode="aspectFill" src="../../static/svg/agree.svg" wx:if="{{privacy}}"></image>
+        <image class="agree-icon" mode="aspectFill" src="../../static/svg/no_agree.svg" wx:if="{{!privacy}}"></image>
+        <text>阅读并同意</text>
+        <text bind:tap="privacy" class="blue-text">《用户服务协议》</text>
+        <text>和</text>
+        <text bind:tap="privacy" class="blue-text">《隐私政策》</text>
+    </view>
+    <ad aid="{{adId}}" margin="50rpx 35rpx"></ad>
+</view>

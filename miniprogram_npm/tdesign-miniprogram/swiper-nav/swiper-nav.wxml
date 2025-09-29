@@ -1,0 +1,12 @@
+<view class="class {{prefix}}-class {{classPrefix}}__btn" style="{{_._style( [style,customStyle] )}}" wx:if="{{showControls}}">
+    <view ariaLabel="上一张" ariaRole="button" bind:tap="nav" class="{{classPrefix}}__btn--prev" data-dir="prev"></view>
+    <view ariaLabel="下一张" ariaRole="button" bind:tap="nav" class="{{classPrefix}}__btn--next" data-dir="next"></view>
+</view>
+<view class="class {{prefix}}-class {{classPrefix}} {{classPrefix}}--{{direction}} {{classPrefix}}__{{type}} {{classPrefix}}--{{paginationPosition}}" style="{{_._style( [style,customStyle] )}}" wx:if="{{total>=minShowNum}}">
+    <block wx:if="{{type==='dots'||type==='dots-bar'}}">
+        <view class="{{_.cls( classPrefix+'__'+type+'-item',[ ['active',current===idx],direction ] )}}" wx:for="{{total}}" wx:for-index="idx" wx:key="idx"></view>
+    </block>
+    <block wx:if="{{type==='fraction'}}">{{current+1}}/{{total}}</block>
+</view>
+
+<wxs module="_" src="../common/utils.wxs"/>

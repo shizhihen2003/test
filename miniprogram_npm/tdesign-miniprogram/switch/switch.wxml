@@ -1,0 +1,13 @@
+<view ariaChecked="{{checked}}" ariaDisabled="{{disabled}}" ariaRole="switch" bind:tap="handleSwitch" class="class {{prefix}}-class {{classPrefix}}" style="{{_._style( [style,customStyle] )}}">
+    <view class="{{_.cls( classPrefix+'__body',[ ['checked',checked],['disabled',disabled||loading],size ] )}} {{prefix}}-class-body">
+        <view ariaHidden="{{true}}" class="{{_.cls( classPrefix+'__dot',[ ['checked',checked],['disabled',disabled||loading],['plain',label.length!=2&&icon.length!=2&&!loading],size ] )}} {{prefix}}-class-dot">
+            <view class="{{_.cls( classPrefix+'__label',[ ['checked',checked],['disabled',disabled],size ] )}} {{prefix}}-class-label" wx:if="{{label}}">
+                <t-loading class="{{classPrefix}}__loading" size="32rpx" wx:if="{{loading}}"></t-loading>
+                <text wx:elif="{{label.length==2}}">{{checked?label[0]:label[1]}}</text>
+                <t-icon name="{{checked?icon[0]:icon[1]}}" tClass="{{_.cls( classPrefix+'__icon',[ ['checked',checked],size ] )}}" wx:elif="{{icon.length==2}}"></t-icon>
+            </view>
+        </view>
+    </view>
+</view>
+
+<wxs module="_" src="../common/utils.wxs"/>

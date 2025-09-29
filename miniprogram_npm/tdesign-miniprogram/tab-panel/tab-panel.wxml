@@ -1,0 +1,7 @@
+<view ariaRole="tabpanel" class="class {{prefix}}-class {{classPrefix}} {{active?classPrefix+'--active':classPrefix+'--inactive'}}" id="{{id}}" style="{{_._style( [style,customStyle,hide?'display: none':''] )}}" wx:if="{{!lazy||hasActivated}}">
+    <view wx:if="{{panel}}">{{panel}}</view>
+    <slot></slot>
+    <slot name="panel"></slot>
+</view>
+
+<wxs module="_" src="../common/utils.wxs"/>

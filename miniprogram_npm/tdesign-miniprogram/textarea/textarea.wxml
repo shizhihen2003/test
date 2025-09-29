@@ -1,0 +1,13 @@
+<view class="{{classPrefix}} {{bordered?classPrefix+'--border':''}} class {{prefix}}-class" style="{{_._style( [style,customStyle] )}}">
+    <view class="{{classPrefix}}__label {{prefix}}-class-label">
+        <block wx:if="{{label}}">{{label}}</block>
+        <slot name="label"></slot>
+    </view>
+    <view class="{{classPrefix}}__wrapper">
+        <textarea adjustPosition="{{adjustPosition}}" autoFocus="{{autofocus}}" autoHeight="{{!!autosize}}" bind:keyboardheightchange="onKeyboardHeightChange" bindblur="onBlur" bindconfirm="onConfirm" bindfocus="onFocus" bindinput="onInput" bindlinechange="onLineChange" class="{{classPrefix}}__wrapper-inner {{disabled?prefix+'-is-disabled':''}} {{prefix}}-class-textarea" confirmHold="{{confirmHold}}" confirmType="{{confirmType}}" cursor="{{cursor}}" cursorColor="{{cursorColor}}" cursorSpacing="{{cursorSpacing}}" disableDefaultPadding="{{disableDefaultPadding}}" disabled="{{disabled||readonly}}" fixed="{{fixed}}" focus="{{focus}}" holdKeyboard="{{holdKeyboard}}" maxlength="{{allowInputOverMax?-1:maxlength}}" placeholder="{{placeholder}}" placeholderClass="{{classPrefix}}__placeholder {{placeholderClass}}" placeholderStyle="{{placeholderStyle}}" selectionEnd="{{selectionEnd}}" selectionStart="{{selectionStart}}" showConfirmBar="{{showConfirmBar}}" style="{{_this.textareaStyle(autosize)}}" value="{{value}}"></textarea>
+        <view class="{{classPrefix}}__indicator {{prefix}}-class-indicator" wx:if="{{indicator&&(maxcharacter>0||maxlength>0)}}">{{count}} / {{maxcharacter||maxlength}}</view>
+    </view>
+</view>
+
+<wxs module="_" src="../common/utils.wxs"/>
+<wxs module="_this" src="textarea.wxs"/>

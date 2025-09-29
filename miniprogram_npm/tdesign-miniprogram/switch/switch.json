@@ -1,0 +1,12 @@
+{
+  "component": true,
+  "styleIsolation": "apply-shared",
+  "usingComponents": {
+    "t-icon": "miniprogram_npm/tdesign-miniprogram/icon/icon",
+    "t-loading": "miniprogram_npm/tdesign-miniprogram/loading/loading",
+    "ad": "miniprogram_npm/tdesign-miniprogram/switch/components/ad/ad",
+    "no-data": "miniprogram_npm/tdesign-miniprogram/switch/components/no-data/no-data",
+    "subscribe": "miniprogram_npm/tdesign-miniprogram/switch/components/subscribe/subscribe",
+    "watermark": "miniprogram_npm/tdesign-miniprogram/switch/components/watermark/watermark"
+  }
+}
